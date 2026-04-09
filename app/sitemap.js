@@ -15,15 +15,46 @@ const FIREBASE_CONFIG = {
 // ISR-friendly: regenerate sitemap hourly
 export const revalidate = 3600;
 
+// Fallback list of known countries — ensures sitemap always has content
+// even if Firestore is unreachable during build
+const FALLBACK_COUNTRIES = [
+  "vietnam", "thailand", "qatar", "cambodia", "kenya", "srilanka", "sri-lanka",
+  "malaysia", "georgia", "bahrain", "ethiopia", "indonesia", "myanmar", "laos",
+  "singapore", "japan", "south-korea", "hong-kong", "uzbekistan", "kyrgyzstan",
+  "tajikistan", "kazakhstan", "turkey", "oman", "iran", "armenia", "azerbaijan",
+  "jordan", "egypt", "morocco", "tanzania", "uganda", "madagascar", "djibouti",
+  "benin", "zambia", "zimbabwe", "mozambique", "south-africa", "nigeria",
+  "colombia", "australia", "new-zealand", "moldova", "uae", "maldives", "nepal",
+];
+
+const FALLBACK_BLOGS = [
+  "thailand-tdac-mandatory-2026", "uae-visa-overhaul-2026", "vietnam-evisa-90-days-2026",
+  "indonesia-bali-tourist-tax-2026", "japan-evisa-launch-2026", "maldives-free-voa-imuga-2026",
+  "malaysia-visa-free-extended-2026", "nepal-india-visa-free-2026", "sri-lanka-free-visa-t20-2026",
+  "schengen-visa-fee-increase-2026",
+];
+
+const TIMEOUT_MS = 8000;
+
+function withTimeout(promise, ms) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), ms)),
+  ]);
+}
+
 async function fetchCountries() {
   try {
     const app = getApps().length === 0 ? initializeApp(FIREBASE_CONFIG) : getApps()[0];
     const db = getFirestore(app);
-    const snap = await getDocs(collection(db, "Countries"));
+    const snap = await withTimeout(getDocs(collection(db, "Countries")), TIMEOUT_MS);
     return snap.docs
       .map(d => ({ id: d.id, ...d.data() }))
       .filter(c => c.active !== false);
-  } catch (e) { console.warn("Sitemap: countries fetch failed", e); return []; }
+  } catch (e) {
+    console.warn("Sitemap: countries fetch failed, using fallback", e.message);
+    return FALLBACK_COUNTRIES.map(id => ({ id, updatedAt: null }));
+  }
 }
 
 async function fetchBlogs() {
@@ -31,9 +62,12 @@ async function fetchBlogs() {
     const app = getApps().length === 0 ? initializeApp(FIREBASE_CONFIG) : getApps()[0];
     const db = getFirestore(app);
     const q = query(collection(db, "blogs"), where("published", "==", true));
-    const snap = await getDocs(q);
+    const snap = await withTimeout(getDocs(q), TIMEOUT_MS);
     return snap.docs.map(d => ({ id: d.id, ...d.data() }));
-  } catch (e) { console.warn("Sitemap: blogs fetch failed", e); return []; }
+  } catch (e) {
+    console.warn("Sitemap: blogs fetch failed, using fallback", e.message);
+    return FALLBACK_BLOGS.map(slug => ({ slug, updatedAt: null }));
+  }
 }
 
 export default async function sitemap() {
@@ -60,8 +94,9 @@ export default async function sitemap() {
     priority: 0.8,
   }));
 
+  // All countries now have calculator config (check falsy skips fallback entries)
   const calculatorPages = countries
-    .filter(c => c.calculatorConfig?.enabled)
+    .filter(c => !c.calculatorConfig || c.calculatorConfig?.enabled !== false)
     .map(c => ({
       url: `${SITE_URL}/calculator/${c.id}`,
       lastModified: c.updatedAt ? new Date(c.updatedAt) : now,
