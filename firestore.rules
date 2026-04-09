@@ -14,6 +14,12 @@ service cloud.firestore {
       allow write: if request.auth != null;
     }
 
+    // Leads — public write (calculator, no auth needed), admin read
+    match /leads/{leadId} {
+      allow read: if request.auth != null;
+      allow create: if true;
+    }
+
     // Drafts — authenticated users can write their own, admin can read all
     match /drafts/{draftId} {
       allow read: if request.auth != null;
