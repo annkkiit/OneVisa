@@ -2,7 +2,7 @@ import Link from "next/link";
 import "./lp.css";
 
 export const metadata = {
-  title: "Get Your Visa in 3 Days — Assured or Money Back | VisaBridge",
+  title: "Get Your Visa in 3 Days — Assured or Money Back | OneVisa",
   description: "Apply for e-Visas to 10+ countries from India. Expert-verified applications, 98% approval rate. Rejected? Full refund. Starting ₹500.",
   openGraph: {
     title: "Get Your Visa in 3 Days — Assured or Money Back",
@@ -88,7 +88,7 @@ export default function LandingPage() {
         <h2>What Travellers Say</h2>
         {[
           { text: "Applied for Vietnam visa on Monday, got it by Wednesday. Super smooth process. The team even caught a typo in my passport number!", author: "Rahul M., Bangalore", stars: 5 },
-          { text: "Was nervous about applying myself on the govt portal. VisaBridge made it dead simple. Just uploaded my passport scan and they handled everything.", author: "Priya S., Mumbai", stars: 5 },
+          { text: "Was nervous about applying myself on the govt portal. OneVisa made it dead simple. Just uploaded my passport scan and they handled everything.", author: "Priya S., Mumbai", stars: 5 },
           { text: "₹500 for peace of mind is totally worth it. Got my Thailand visa in 2 days. Will use again for my Cambodia trip.", author: "Arjun K., Delhi", stars: 5 },
         ].map((r, i) => (
           <div className="lp-review" key={i}>

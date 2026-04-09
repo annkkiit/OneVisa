@@ -125,7 +125,7 @@ const UserMenu = ({ user, onSignOut, onDashboard }) => {
 // ─── Nav ───────────────────────────────────────────────────────────────────
 const Nav = ({ page, setPage, orders, user, onSignOut, onSignIn, authLoading }) => (
   <nav className="nav">
-    <div className="nav-logo" onClick={() => setPage("home")}>Visa<span>Bridge</span></div>
+    <div className="nav-logo" onClick={() => setPage("home")}>One<span>Visa</span></div>
     <div className="nav-links">
       <button className={`nav-btn ${page === "home" ? "active" : ""}`} onClick={() => setPage("home")}>Destinations</button>
       {user && <button className={`nav-btn ${page === "dashboard" ? "active" : ""}`} onClick={() => setPage("dashboard")}>My Applications{orders.length > 0 ? ` (${orders.length})` : ""}</button>}
@@ -309,7 +309,7 @@ const ApplicationForm = ({ country, onBack, onSubmit, user }) => {
       key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
       amount: totalINR * 100, // Razorpay expects paise
       currency: "INR",
-      name: "VisaBridge",
+      name: "OneVisa",
       description: `${country.name} e-Visa Application`,
       prefill: {
         name: `${form.firstName} ${form.lastName}`,
@@ -418,7 +418,7 @@ const ApplicationForm = ({ country, onBack, onSubmit, user }) => {
           <div style={{ fontWeight: 600, fontSize: 15, marginBottom: 14, color: "var(--ink)" }}>Order Summary</div>
           <div className="payment-row"><span>{country.flag} {country.name} e-Visa ({form.entryType === "multiple" ? "Multiple" : "Single"} Entry)</span></div>
           <div className="payment-row"><span>Government Fee</span><span>${govFee} <span className="inr">(~₹{govFeeINR.toLocaleString("en-IN")})</span></span></div>
-          <div className="payment-row"><span>VisaBridge Service Fee</span><span>₹{serviceFee.toLocaleString("en-IN")}</span></div>
+          <div className="payment-row"><span>OneVisa Service Fee</span><span>₹{serviceFee.toLocaleString("en-IN")}</span></div>
           <div className="payment-row"><span>GST (18%)</span><span>₹{gst.toLocaleString("en-IN")}</span></div>
           <div className="payment-row total"><span>Total</span><span>₹{totalINR.toLocaleString("en-IN")}</span></div>
         </div>
@@ -427,7 +427,7 @@ const ApplicationForm = ({ country, onBack, onSubmit, user }) => {
         </div>
         <div style={{ display: "flex", gap: 10, fontSize: 14, marginBottom: 14, alignItems: "flex-start" }}>
           <input type="checkbox" checked={form.agreeTerms} onChange={e => set("agreeTerms", e.target.checked)} style={{ marginTop: 3 }} />
-          <span style={{ color: "var(--ink-soft)", lineHeight: 1.5 }}>I confirm all details are accurate as per my passport. I agree to the Terms of Service and understand the government visa fee is non-refundable. VisaBridge service fee + GST will be refunded if the visa is rejected due to our error.</span>
+          <span style={{ color: "var(--ink-soft)", lineHeight: 1.5 }}>I confirm all details are accurate as per my passport. I agree to the Terms of Service and understand the government visa fee is non-refundable. OneVisa service fee + GST will be refunded if the visa is rejected due to our error.</span>
         </div>
         <div style={{ background: "#dbeafe", borderRadius: 10, padding: "12px 18px", fontSize: 13, color: "#1e40af", display: "flex", alignItems: "center", gap: 8 }}>🔒 Payment secured via Razorpay. UPI, Cards, Net Banking accepted.</div>
       </>}
@@ -492,7 +492,7 @@ const Dashboard = ({ orders, onNewApp, user }) => {
 };
 
 // ─── Main App ──────────────────────────────────────────────────────────────
-export default function VisaBridgeApp({ heroSlot, footerSlot }) {
+export default function OneVisaApp({ heroSlot, footerSlot }) {
   const { user, loading, authLoading, error, orders, countries, countriesLoading, signInWithGoogle, signOut, sendOtp, verifyOtp, saveOrder } = useFirebase();
   const [page, setPage] = useState("home");
   const [selectedCountry, setSelectedCountry] = useState(null);
@@ -510,7 +510,7 @@ export default function VisaBridgeApp({ heroSlot, footerSlot }) {
 
   if (loading || countriesLoading) return (
     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100vh", flexDirection: "column", gap: 16, fontFamily: "var(--font-body)" }}>
-      <div className="spinner dark" style={{ width: 28, height: 28 }} /><span style={{ color: "var(--ink-muted)", fontSize: 14 }}>Loading VisaBridge...</span>
+      <div className="spinner dark" style={{ width: 28, height: 28 }} /><span style={{ color: "var(--ink-muted)", fontSize: 14 }}>Loading OneVisa...</span>
     </div>
   );
 

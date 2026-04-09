@@ -26,7 +26,7 @@ export default function BlogListPage() {
     <div style={{ fontFamily: "var(--font-body)" }}>
       <nav className="nav">
         <Link href="/" style={{ textDecoration: "none" }}>
-          <div className="nav-logo">Visa<span>Bridge</span></div>
+          <div className="nav-logo">One<span>Visa</span></div>
         </Link>
         <div className="nav-links">
           <Link href="/" className="nav-btn" style={{ textDecoration: "none" }}>Destinations</Link>
@@ -89,7 +89,7 @@ export default function BlogListPage() {
         )}
       </div>
 
-      <footer className="footer">© 2026 VisaBridge · For Indian Passport Holders</footer>
+      <footer className="footer">© 2026 OneVisa · For Indian Passport Holders</footer>
     </div>
   );
 }

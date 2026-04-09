@@ -89,7 +89,7 @@ export default async function CountryLandingPage({ params }) {
         </div>
         <div className="lp-price-body">
           <div className="lp-price-row"><span>Government Fee</span><span>${c.govFee} {c.currency} <span className="lp-sub">(~₹{govINR.toLocaleString("en-IN")})</span></span></div>
-          <div className="lp-price-row"><span>VisaBridge Service</span><span>₹{SERVICE_FEE}</span></div>
+          <div className="lp-price-row"><span>OneVisa Service</span><span>₹{SERVICE_FEE}</span></div>
           <div className="lp-price-row"><span>GST (18%)</span><span>₹{gst}</span></div>
           <div className="lp-price-row total"><span>Total</span><span>₹{total.toLocaleString("en-IN")}</span></div>
         </div>
@@ -141,9 +141,9 @@ export default async function CountryLandingPage({ params }) {
       <div className="lp-reviews">
         <h2>Trusted by Travellers</h2>
         {[
-          { text: `Got my ${c.name} visa in just ${c.processingDays} days! The process was incredibly smooth. Highly recommend VisaBridge.`, author: "Verified Traveller", stars: 5 },
+          { text: `Got my ${c.name} visa in just ${c.processingDays} days! The process was incredibly smooth. Highly recommend OneVisa.`, author: "Verified Traveller", stars: 5 },
           { text: "₹500 is nothing compared to the peace of mind. They caught errors in my application that would have got it rejected.", author: "Verified Traveller", stars: 5 },
-          { text: "Was scared about applying through government portals. VisaBridge made it so simple — just uploaded my passport and done!", author: "Verified Traveller", stars: 5 },
+          { text: "Was scared about applying through government portals. OneVisa made it so simple — just uploaded my passport and done!", author: "Verified Traveller", stars: 5 },
         ].map((r, i) => (
           <div className="lp-review" key={i}>
             <div className="lp-review-stars">{"★".repeat(r.stars)}</div>

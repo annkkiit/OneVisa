@@ -21,7 +21,7 @@ const BLOGS = [
     slug: "vietnam-evisa-guide-indians",
     title: "Complete Guide to Vietnam e-Visa for Indian Passport Holders (2026)",
     country: "Vietnam",
-    author: "VisaBridge Team",
+    author: "OneVisa Team",
     readTime: 8,
     excerpt: "Everything you need to know about applying for a Vietnam e-Visa — requirements, fees, processing time, and common mistakes to avoid.",
     coverImage: "",
@@ -43,7 +43,7 @@ const BLOGS = [
 </ul>
 
 <h2>Fees</h2>
-<p>The government fee is <strong>$25 USD</strong> for single entry and <strong>$50 USD</strong> for multiple entry. With VisaBridge, our service fee is just <strong>₹500 + GST</strong>, and we guarantee approval or your money back.</p>
+<p>The government fee is <strong>$25 USD</strong> for single entry and <strong>$50 USD</strong> for multiple entry. With OneVisa, our service fee is just <strong>₹500 + GST</strong>, and we guarantee approval or your money back.</p>
 
 <h2>Processing Time</h2>
 <p>Standard processing takes 3–5 business days. We recommend applying at least 2 weeks before your travel date.</p>
@@ -56,7 +56,7 @@ const BLOGS = [
 <li>Applying too close to your travel date</li>
 </ul>
 
-<h2>Why Apply Through VisaBridge?</h2>
+<h2>Why Apply Through OneVisa?</h2>
 <p>Our experts review every application before submission, catching errors that could lead to rejection. And with our money-back guarantee, there's zero risk. If your visa is rejected due to our error, you get a full refund of the service fee.</p>`,
     createdAt: now,
     updatedAt: now,
@@ -66,7 +66,7 @@ const BLOGS = [
     slug: "thailand-visa-free-indians",
     title: "Thailand Visa for Indians: Everything You Need to Know",
     country: "Thailand",
-    author: "VisaBridge Team",
+    author: "OneVisa Team",
     readTime: 6,
     excerpt: "Planning a trip to Thailand? Here's a detailed breakdown of the visa process, fees, and tips for Indian passport holders.",
     coverImage: "",
@@ -88,7 +88,7 @@ const BLOGS = [
 </ul>
 
 <h2>Fees & Processing</h2>
-<p>Government fee: <strong>$35 USD</strong>. Processing time: <strong>1–3 business days</strong>. VisaBridge service fee: <strong>₹500 + GST</strong> with money-back guarantee.</p>
+<p>Government fee: <strong>$35 USD</strong>. Processing time: <strong>1–3 business days</strong>. OneVisa service fee: <strong>₹500 + GST</strong> with money-back guarantee.</p>
 
 <h2>Pro Tips</h2>
 <ul>
@@ -104,7 +104,7 @@ const BLOGS = [
     slug: "malaysia-visa-free-indians-2026",
     title: "Malaysia Visa-Free Entry for Indians: What You Need to Know (Valid Till Dec 2026)",
     country: "Malaysia",
-    author: "VisaBridge Team",
+    author: "OneVisa Team",
     readTime: 5,
     excerpt: "Great news for Indian travellers — Malaysia offers visa-free entry until December 2026. Here's how to make the most of it.",
     coverImage: "",
@@ -114,7 +114,7 @@ const BLOGS = [
 <p>In a welcome move, Malaysia has extended visa-free entry for Indian passport holders until <strong>December 2026</strong>. This means you can visit Malaysia for up to 30 days without a traditional visa.</p>
 
 <h2>What You Still Need</h2>
-<p>While you don't need a visa stamp, you still need to complete the <strong>Malaysia Digital Arrival Card (MDAC)</strong> before travelling. VisaBridge handles this for you for just ₹500 + GST.</p>
+<p>While you don't need a visa stamp, you still need to complete the <strong>Malaysia Digital Arrival Card (MDAC)</strong> before travelling. OneVisa handles this for you for just ₹500 + GST.</p>
 
 <h2>Requirements</h2>
 <ul>
@@ -131,7 +131,7 @@ const BLOGS = [
 <li>You must have a return ticket booked before arrival</li>
 </ul>
 
-<h2>Why Use VisaBridge?</h2>
+<h2>Why Use OneVisa?</h2>
 <p>Even though it's visa-free, there's paperwork involved. We handle the MDAC, verify your documents, and ensure everything is in order so you're not turned away at immigration.</p>`,
     createdAt: new Date(Date.now() - 172800000).toISOString(),
     updatedAt: now,
@@ -141,7 +141,7 @@ const BLOGS = [
     slug: "first-time-international-travel-india",
     title: "First International Trip? A Complete Checklist for Indian Travellers",
     country: "",
-    author: "VisaBridge Team",
+    author: "OneVisa Team",
     readTime: 10,
     excerpt: "Planning your first trip abroad from India? Don't miss these essential steps — from passport to forex to airport navigation.",
     coverImage: "",
@@ -153,7 +153,7 @@ const BLOGS = [
 <h2>Before You Book</h2>
 <ul>
 <li><strong>Get your passport</strong> — apply at least 2 months before your planned travel. Normal processing takes 2-4 weeks.</li>
-<li><strong>Check visa requirements</strong> — every country has different rules for Indian passport holders. VisaBridge makes this easy.</li>
+<li><strong>Check visa requirements</strong> — every country has different rules for Indian passport holders. OneVisa makes this easy.</li>
 <li><strong>Travel insurance</strong> — don't skip this. Medical emergencies abroad can cost lakhs. Budget ₹500-1500 for a good policy.</li>
 </ul>
 

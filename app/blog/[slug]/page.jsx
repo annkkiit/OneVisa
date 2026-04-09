@@ -47,7 +47,7 @@ export default function BlogPost({ params }) {
     <div style={{ fontFamily: "var(--font-body)" }}>
       <nav className="nav">
         <Link href="/" style={{ textDecoration: "none" }}>
-          <div className="nav-logo">Visa<span>Bridge</span></div>
+          <div className="nav-logo">One<span>Visa</span></div>
         </Link>
       </nav>
 
@@ -86,7 +86,7 @@ export default function BlogPost({ params }) {
       </article>
 
       <footer className="footer">
-        © 2026 VisaBridge · For Indian Passport Holders
+        © 2026 OneVisa · For Indian Passport Holders
       </footer>
     </div>
   );

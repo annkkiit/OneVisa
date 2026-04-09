@@ -1,14 +1,14 @@
 import Hero from "../components/Hero";
 import TrustBar from "../components/TrustBar";
 import HowItWorks from "../components/HowItWorks";
-import VisaBridgeApp from "../components/VisaBridgeApp";
+import OneVisaApp from "../components/OneVisaApp";
 import BlogSection from "../components/BlogSection";
 
 export default function Home() {
   return (
     <div className="app-shell">
-      {/* VisaBridgeApp controls the full page — hero sections passed as slots */}
-      <VisaBridgeApp
+      {/* OneVisaApp controls the full page — hero sections passed as slots */}
+      <OneVisaApp
         heroSlot={
           <>
             <Hero countryCount={10} />
@@ -20,7 +20,7 @@ export default function Home() {
           <>
             <BlogSection />
             <footer className="footer">
-              © 2026 VisaBridge · For Indian Passport Holders · Not affiliated with any government entity
+              © 2026 OneVisa · For Indian Passport Holders · Not affiliated with any government entity
               <br />
               <span style={{ fontSize: 11, marginTop: 4, display: "inline-block" }}>
                 Visa fees and processing times are indicative and subject to change by issuing authorities.

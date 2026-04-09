@@ -24,7 +24,7 @@
  *  ── Fees ──
  *  govFee          (number)   — govt fee (single entry) in source currency
  *  govFeeMulti     (number|null) — govt fee (multiple entry), null if N/A
- *  serviceFee      (number)   — VisaBridge service fee in INR
+ *  serviceFee      (number)   — OneVisa service fee in INR
  *  currency        (string)   — currency code for govt fee (USD, QAR, etc.)
  *
  *  ── Eligibility ──
