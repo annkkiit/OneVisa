@@ -1,0 +1,75 @@
+import { initializeApp, getApps } from "firebase/app";
+import { getFirestore, collection, getDocs, query, where } from "firebase/firestore";
+
+const SITE_URL = "https://getonevisa.com";
+
+const FIREBASE_CONFIG = {
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+};
+
+// ISR-friendly: regenerate sitemap hourly
+export const revalidate = 3600;
+
+async function fetchCountries() {
+  try {
+    const app = getApps().length === 0 ? initializeApp(FIREBASE_CONFIG) : getApps()[0];
+    const db = getFirestore(app);
+    const snap = await getDocs(collection(db, "Countries"));
+    return snap.docs
+      .map(d => ({ id: d.id, ...d.data() }))
+      .filter(c => c.active !== false);
+  } catch (e) { console.warn("Sitemap: countries fetch failed", e); return []; }
+}
+
+async function fetchBlogs() {
+  try {
+    const app = getApps().length === 0 ? initializeApp(FIREBASE_CONFIG) : getApps()[0];
+    const db = getFirestore(app);
+    const q = query(collection(db, "blogs"), where("published", "==", true));
+    const snap = await getDocs(q);
+    return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch (e) { console.warn("Sitemap: blogs fetch failed", e); return []; }
+}
+
+export default async function sitemap() {
+  const countries = await fetchCountries();
+  const blogs = await fetchBlogs();
+  const now = new Date();
+
+  const staticPages = [
+    { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "daily", priority: 1.0 },
+    { url: `${SITE_URL}/lp`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/calculator`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
+  ];
+
+  const countryLpPages = countries.map(c => ({
+    url: `${SITE_URL}/lp/${c.id}`,
+    lastModified: c.updatedAt ? new Date(c.updatedAt) : now,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  const calculatorPages = countries
+    .filter(c => c.calculatorConfig?.enabled)
+    .map(c => ({
+      url: `${SITE_URL}/calculator/${c.id}`,
+      lastModified: c.updatedAt ? new Date(c.updatedAt) : now,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    }));
+
+  const blogPages = blogs.map(b => ({
+    url: `${SITE_URL}/blog/${b.slug}`,
+    lastModified: b.updatedAt ? new Date(b.updatedAt) : now,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [...staticPages, ...countryLpPages, ...calculatorPages, ...blogPages];
+}
