@@ -6,15 +6,7 @@
  */
 import { initializeApp } from "firebase/app";
 import { getFirestore, doc, setDoc, deleteDoc } from "firebase/firestore";
-
-const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyBBBlh-GqMQDhzS5gKUdZdkvw7BAxXdjF8",
-  authDomain: "onevisa-10b44.firebaseapp.com",
-  projectId: "onevisa-10b44",
-  storageBucket: "onevisa-10b44.firebasestorage.app",
-  messagingSenderId: "418685214857",
-  appId: "1:418685214857:web:04092fa35752154919e658",
-};
+import { FIREBASE_CONFIG } from "./firebaseConfig.js";
 
 const app = initializeApp(FIREBASE_CONFIG);
 const db = getFirestore(app);

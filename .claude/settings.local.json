@@ -35,7 +35,15 @@
       "Bash(git merge:*)",
       "Bash(npm i:*)",
       "WebSearch",
-      "Bash(printf \"1:418685214857:web:04092fa35752154919e658\")"
+      "Bash(printf \"1:418685214857:web:04092fa35752154919e658\")",
+      "Bash(grep -oE 'filter\\\\\\([^\\)]{0,250}\\\\\\)')",
+      "Bash(grep -oE 'filter\\\\\\(e=>\\\\{var [^}]{0,400}')",
+      "Bash(grep -oE '\\\\\"all\\\\\"===I[^}]{0,300}')",
+      "Bash(printf \"AIzaSyBBBlh-GqMQDhzS5gKUdZdkvw7BAxXdjF8\")",
+      "Bash(printf \"onevisa-10b44.firebaseapp.com\")",
+      "Bash(printf \"onevisa-10b44\")",
+      "Bash(printf \"418685214857\")",
+      "Bash(printf \"G-D1KMC1FLQR\")"
     ]
   }
 }

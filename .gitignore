@@ -2,6 +2,18 @@ node_modules
 .next
 out
 dist
+
+# Secrets — never commit
 .env
 .env.local
+.env.*.local
+.env.development
+.env.production
+.env.staging
+*.pem
+*.key
+serviceAccountKey*.json
+firebase-adminsdk*.json
+
 .vercel
+.DS_Store

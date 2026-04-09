@@ -1,14 +1,15 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 
 // ─── Firebase Config ────────────────────────────────────────────────────────
+// Values sourced from env vars — never hardcode credentials in source.
 const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyBBBlh-GqMQDhzS5gKUdZdkvw7BAxXdjF8",
-  authDomain: "onevisa-10b44.firebaseapp.com",
-  projectId: "onevisa-10b44",
-  storageBucket: "onevisa-10b44.firebasestorage.app",
-  messagingSenderId: "418685214857",
-  appId: "1:418685214857:web:04092fa35752154919e658",
-  measurementId: "G-D1KMC1FLQR",
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 };
 
 // ─── Firebase Loader ────────────────────────────────────────────────────────
