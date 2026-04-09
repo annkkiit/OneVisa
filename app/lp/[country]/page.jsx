@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import "../lp.css";
 
 const INR_PER_USD = 85;
-const GST_RATE = 0.18;
 const SERVICE_FEE = 500;
 
 const COUNTRIES = {
@@ -41,7 +40,7 @@ export async function generateMetadata({ params }) {
   const c = COUNTRIES[slug];
   if (!c) return {};
   const govINR = Math.round(c.govFee * INR_PER_USD);
-  const total = govINR + SERVICE_FEE + Math.round(SERVICE_FEE * GST_RATE);
+  const total = govINR + SERVICE_FEE;
   return {
     title: `${c.name} ${c.visaType} for Indians — ₹${total} | Assured or Money Back`,
     description: `Apply for ${c.name} ${c.visaType} online. ${c.processingDays} days processing. ₹${SERVICE_FEE} service fee + govt fee. 98% approval rate. Full refund if rejected.`,
@@ -58,8 +57,7 @@ export default async function CountryLandingPage({ params }) {
   if (!c) notFound();
 
   const govINR = Math.round(c.govFee * INR_PER_USD);
-  const gst = Math.round(SERVICE_FEE * GST_RATE);
-  const total = govINR + SERVICE_FEE + gst;
+  const total = govINR + SERVICE_FEE;
 
   return (
     <div className="lp">
@@ -103,7 +101,7 @@ export default async function CountryLandingPage({ params }) {
         <div className="lp-price-body">
           <div className="lp-price-row"><span>Government Fee</span><span>${c.govFee} {c.currency} <span className="lp-sub">(~₹{govINR.toLocaleString("en-IN")})</span></span></div>
           <div className="lp-price-row"><span>OneVisa Service</span><span>₹{SERVICE_FEE}</span></div>
-          <div className="lp-price-row"><span>GST (18%)</span><span>₹{gst}</span></div>
+          <div className="lp-price-row" style={{ color: "var(--ink-muted)", fontSize: 12 }}><span>OneVisa fee charged only after visa approval</span></div>
           <div className="lp-price-row total"><span>Total</span><span>₹{total.toLocaleString("en-IN")}</span></div>
         </div>
       </div>
@@ -147,7 +145,7 @@ export default async function CountryLandingPage({ params }) {
       {/* Guarantee */}
       <div className="lp-guarantee">
         <h3>🛡️ 100% Money-Back Guarantee</h3>
-        <p>If your {c.name} visa is rejected due to our error, we refund the entire service fee + GST. No questions. Zero risk.</p>
+        <p>If your {c.name} visa is rejected due to our error, we refund the entire service fee. No questions. Zero risk.</p>
       </div>
 
       {/* Reviews */}
@@ -171,8 +169,8 @@ export default async function CountryLandingPage({ params }) {
         <h2>Questions About {c.name} Visa</h2>
         {[
           { q: `How long does the ${c.name} visa take?`, a: `Processing takes ${c.processingDays} business days. We recommend applying at least 2 weeks before your travel date.` },
-          { q: "What if my visa is rejected?", a: "If your visa is rejected due to our error, we refund the full service fee + GST (₹590). Government fees are non-refundable." },
-          { q: `How much does the ${c.name} visa cost?`, a: `Total cost is ₹${total.toLocaleString("en-IN")} — this includes the government fee ($${c.govFee} ${c.currency}), our service fee (₹${SERVICE_FEE}), and GST (₹${gst}).` },
+          { q: "What if my visa is rejected?", a: "If your visa is rejected due to our error, we refund the full service fee (₹590). Government fees are non-refundable." },
+          { q: `How much does the ${c.name} visa cost?`, a: `Government fee is $${c.govFee} ${c.currency} (~₹${govINR.toLocaleString("en-IN")}), paid upfront. Our service fee of ₹${SERVICE_FEE} is charged only after your visa is approved.` },
           { q: "Do I need to visit an embassy?", a: `No. The ${c.name} ${c.visaType} is applied entirely online. No embassy visit needed.` },
           { q: "How do I receive my visa?", a: `Your approved ${c.visaType} will be sent to your email as a PDF. Print it and carry it while travelling.` },
         ].map((f, i) => (

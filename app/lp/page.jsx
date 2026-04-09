@@ -80,7 +80,7 @@ export default function LandingPage() {
       {/* Guarantee */}
       <div className="lp-guarantee">
         <h3>🛡️ 100% Money-Back Guarantee</h3>
-        <p>If your visa is rejected due to our error, we refund the entire service fee + GST. No questions asked. Zero risk for you.</p>
+        <p>If your visa is rejected due to our error, we refund the entire service fee. No questions asked. Zero risk for you.</p>
       </div>
 
       {/* Reviews */}
@@ -103,9 +103,9 @@ export default function LandingPage() {
       <div className="lp-faq">
         <h2>Common Questions</h2>
         {[
-          { q: "How much does it cost?", a: "Our service fee is just ₹500 + 18% GST (₹590 total). Government visa fees vary by country and are charged separately. All fees are shown upfront before you pay." },
-          { q: "When do I pay?", a: "You pay the full amount (govt fee + our service fee + GST) at the time of application via Razorpay (UPI, cards, net banking)." },
-          { q: "What if my visa is rejected?", a: "If your visa is rejected due to our error, we refund the full service fee + GST. Government fees are non-refundable as they are paid directly to the issuing authority." },
+          { q: "How much does it cost?", a: "Government visa fees vary by country and are paid upfront. Our service fee of ₹500 is charged only after your visa is approved. No visa, no charge." },
+          { q: "When do I pay?", a: "You pay the government fee at the time of application via Razorpay. Our ₹500 service fee is charged only after your visa is approved." },
+          { q: "What if my visa is rejected?", a: "If your visa is rejected due to our error, we refund the full service fee. Government fees are non-refundable as they are paid directly to the issuing authority." },
           { q: "How long does it take?", a: "Processing varies by country — from 1 day (Thailand, Cambodia) to 7 days (Georgia). We recommend applying at least 2 weeks before travel." },
           { q: "Is my data safe?", a: "Yes. All data is encrypted with bank-grade 256-bit SSL. Documents are stored securely on Google Cloud and deleted 30 days after visa issuance." },
         ].map((f, i) => (

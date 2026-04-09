@@ -2,11 +2,11 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { ref as storageRef, uploadBytes, getDownloadURL } from "firebase/storage";
-import { storage } from "../lib/firebase";
+import { doc, setDoc, getDoc, deleteDoc, collection, serverTimestamp } from "firebase/firestore";
+import { storage, db } from "../lib/firebase";
 import { useFirebase } from "../lib/useFirebase";
 import { GoogleIcon } from "./GoogleIcon";
 
-const GST_RATE = 0.18;
 const INR_PER_USD = 85;
 
 const STATUS_MAP = {
@@ -142,8 +142,7 @@ const Nav = ({ page, setPage, orders, user, onSignOut, onSignIn, authLoading }) 
 const CountryCard = ({ c, onApply }) => {
   const govFeeINR = Math.round(c.govFee * INR_PER_USD);
   const serviceFee = c.serviceFee || 500;
-  const gst = Math.round(serviceFee * GST_RATE);
-  const total = govFeeINR + serviceFee + gst;
+  const total = govFeeINR + serviceFee;
   return (
     <div className="country-card" onClick={() => onApply(c)}>
       {c.tag && <div className="country-card-tag">{c.tag}</div>}
@@ -158,7 +157,7 @@ const CountryCard = ({ c, onApply }) => {
         <div className="country-meta-item">Valid For<div className="country-meta-value">{c.validFor}</div></div>
       </div>
       <div className="country-card-footer">
-        <div className="country-price">from <strong>₹{total.toLocaleString("en-IN")}</strong><br /><span style={{ fontSize: 11 }}>incl. govt fee + GST</span></div>
+        <div className="country-price">from <strong>₹{total.toLocaleString("en-IN")}</strong><br /><span style={{ fontSize: 11 }}>govt fee now · ₹{serviceFee} after approval</span></div>
         <button className="apply-btn" onClick={(e) => { e.stopPropagation(); onApply(c); }}>Apply Now</button>
       </div>
     </div>
@@ -258,6 +257,7 @@ const AuthGate = ({ onSignIn, authLoading, error, onBack, sendOtp, verifyOtp }) 
 const STEPS = ["Personal Info", "Travel Details", "Documents", "Review & Pay"];
 
 const ApplicationForm = ({ country, onBack, onSubmit, user }) => {
+  const draftId = `${user?.uid}_${country.id}`;
   const [step, setStep] = useState(0);
   const [form, setForm] = useState({
     firstName: user?.displayName?.split(" ")[0] || "",
@@ -271,13 +271,52 @@ const ApplicationForm = ({ country, onBack, onSubmit, user }) => {
     agreeTerms: false,
   });
   const [paying, setPaying] = useState(false);
+  const [draftLoaded, setDraftLoaded] = useState(false);
+
+  // Load draft on mount
+  useEffect(() => {
+    if (!user?.uid) return;
+    (async () => {
+      try {
+        const snap = await getDoc(doc(db, "drafts", draftId));
+        if (snap.exists()) {
+          const d = snap.data();
+          setForm(prev => ({ ...prev, ...d.form }));
+          setStep(d.step || 0);
+        }
+      } catch (e) { console.warn("Draft load failed:", e); }
+      setDraftLoaded(true);
+    })();
+  }, [user?.uid, draftId]);
+
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
+
+  // Auto-save draft on step change and form edits (debounced)
+  const saveTimerRef = useRef(null);
+  useEffect(() => {
+    if (!user?.uid || !draftLoaded) return;
+    if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+    saveTimerRef.current = setTimeout(async () => {
+      try {
+        await setDoc(doc(db, "drafts", draftId), {
+          uid: user.uid,
+          phone: form.phone || user.phoneNumber || null,
+          email: form.email || user.email || null,
+          name: `${form.firstName} ${form.lastName}`.trim() || user.displayName || null,
+          country: { id: country.id, name: country.name, flag: country.flag },
+          form: { ...form, agreeTerms: false }, // don't persist checkbox
+          step,
+          updatedAt: new Date().toISOString(),
+        }, { merge: true });
+      } catch (e) { console.warn("Draft save failed:", e); }
+    }, 1500);
+    return () => { if (saveTimerRef.current) clearTimeout(saveTimerRef.current); };
+  }, [form, step, user?.uid, draftLoaded, draftId, country]);
 
   const govFee = form.entryType === "multiple" && country.govFeeMulti ? country.govFeeMulti : country.govFee;
   const govFeeINR = Math.round(govFee * INR_PER_USD);
   const serviceFee = country.serviceFee || 500;
-  const gst = Math.round(serviceFee * GST_RATE);
-  const totalINR = govFeeINR + serviceFee + gst;
+  const totalINR = govFeeINR + serviceFee;
 
   const canNext = () => {
     if (step === 0) return form.firstName && form.lastName && (form.email || form.phone) && form.dob && form.gender && form.passportNumber && form.passportExpiry;
@@ -307,17 +346,19 @@ const ApplicationForm = ({ country, onBack, onSubmit, user }) => {
 
     const options = {
       key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
-      amount: totalINR * 100, // Razorpay expects paise
+      amount: govFeeINR * 100, // Only govt fee charged now; service fee after approval
       currency: "INR",
       name: "OneVisa",
-      description: `${country.name} e-Visa Application`,
+      description: `${country.name} e-Visa — Govt Fee (₹${serviceFee} service fee after approval)`,
       prefill: {
         name: `${form.firstName} ${form.lastName}`,
         email: form.email,
         contact: form.phone,
       },
       theme: { color: "#1e3a5f" },
-      handler: (response) => {
+      handler: async (response) => {
+        // Delete draft on successful payment
+        try { await deleteDoc(doc(db, "drafts", draftId)); } catch (_) {}
         onSubmit({
           id: orderId,
           country: { id: country.id, name: country.name, flag: country.flag, processingDays: country.processingDays },
@@ -330,7 +371,7 @@ const ApplicationForm = ({ country, onBack, onSubmit, user }) => {
           },
           payment: {
             razorpayPaymentId: response.razorpay_payment_id,
-            govFeeINR, serviceFee, gst,
+            govFeeINR, serviceFee,
           },
           totalINR, status: "submitted", createdAt: new Date().toISOString(),
         });
@@ -417,19 +458,21 @@ const ApplicationForm = ({ country, onBack, onSubmit, user }) => {
         <div className="payment-summary">
           <div style={{ fontWeight: 600, fontSize: 15, marginBottom: 14, color: "var(--ink)" }}>Order Summary</div>
           <div className="payment-row"><span>{country.flag} {country.name} e-Visa ({form.entryType === "multiple" ? "Multiple" : "Single"} Entry)</span></div>
-          <div className="payment-row"><span>Government Fee</span><span>${govFee} <span className="inr">(~₹{govFeeINR.toLocaleString("en-IN")})</span></span></div>
-          <div className="payment-row"><span>OneVisa Service Fee</span><span>₹{serviceFee.toLocaleString("en-IN")}</span></div>
-          <div className="payment-row"><span>GST (18%)</span><span>₹{gst.toLocaleString("en-IN")}</span></div>
-          <div className="payment-row total"><span>Total</span><span>₹{totalINR.toLocaleString("en-IN")}</span></div>
+          <div className="payment-row"><span>Government Fee (pay now)</span><span><strong>₹{govFeeINR.toLocaleString("en-IN")}</strong> <span className="inr">(${govFee} {country.currency})</span></span></div>
+          <div className="payment-row" style={{ color: "var(--ink-muted)" }}><span>OneVisa Service Fee (after visa approval)</span><span>₹{serviceFee.toLocaleString("en-IN")}</span></div>
+          <div className="payment-row total"><span>Pay Now</span><span>₹{govFeeINR.toLocaleString("en-IN")}</span></div>
+        </div>
+        <div style={{ background: "#dbeafe", borderRadius: 10, padding: "12px 18px", fontSize: 13, color: "#1e40af", marginBottom: 14, display: "flex", alignItems: "center", gap: 8 }}>
+          💡 <strong>You only pay ₹{serviceFee} OneVisa service fee after your visa is approved.</strong> Right now, you only pay the government fee.
         </div>
         <div style={{ background: "#d1fae5", borderRadius: 10, padding: "12px 18px", fontSize: 13, color: "#065f46", marginBottom: 14, display: "flex", alignItems: "center", gap: 8 }}>
-          🛡️ <strong>Money-Back Guarantee:</strong> If your visa is rejected due to our error, we refund the full service fee + GST.
+          🛡️ <strong>Money-Back Guarantee:</strong> If your visa is rejected due to our error, we refund the full government fee.
         </div>
         <div style={{ display: "flex", gap: 10, fontSize: 14, marginBottom: 14, alignItems: "flex-start" }}>
           <input type="checkbox" checked={form.agreeTerms} onChange={e => set("agreeTerms", e.target.checked)} style={{ marginTop: 3 }} />
-          <span style={{ color: "var(--ink-soft)", lineHeight: 1.5 }}>I confirm all details are accurate as per my passport. I agree to the Terms of Service and understand the government visa fee is non-refundable. OneVisa service fee + GST will be refunded if the visa is rejected due to our error.</span>
+          <span style={{ color: "var(--ink-soft)", lineHeight: 1.5 }}>I confirm all details are accurate as per my passport. I agree to the Terms of Service. The government visa fee is charged now. OneVisa service fee of ₹{serviceFee} will be charged only after my visa is approved.</span>
         </div>
-        <div style={{ background: "#dbeafe", borderRadius: 10, padding: "12px 18px", fontSize: 13, color: "#1e40af", display: "flex", alignItems: "center", gap: 8 }}>🔒 Payment secured via Razorpay. UPI, Cards, Net Banking accepted.</div>
+        <div style={{ background: "#f0eeeb", borderRadius: 10, padding: "12px 18px", fontSize: 13, color: "var(--ink-soft)", display: "flex", alignItems: "center", gap: 8 }}>🔒 Payment secured via Razorpay. UPI, Cards, Net Banking accepted.</div>
       </>}
 
       <div className="form-actions">
@@ -443,7 +486,7 @@ const ApplicationForm = ({ country, onBack, onSubmit, user }) => {
             disabled={!form.agreeTerms || paying}
             style={{ background: form.agreeTerms && !paying ? "#059669" : undefined, padding: "12px 32px", fontSize: 15 }}
           >
-            {paying ? "Processing..." : `Pay ₹${totalINR.toLocaleString("en-IN")} & Submit`}
+            {paying ? "Processing..." : `Pay ₹${govFeeINR.toLocaleString("en-IN")} Govt Fee & Submit`}
           </button>
         )}
       </div>
