@@ -313,6 +313,36 @@ const ApplicationForm = ({ country, onBack, onSubmit, user }) => {
     return () => { if (saveTimerRef.current) clearTimeout(saveTimerRef.current); };
   }, [form, step, user?.uid, draftLoaded, draftId, country]);
 
+  // Notify on abandonment (user leaves page without paying)
+  const notifiedRef = useRef(false);
+  useEffect(() => {
+    const notify = () => {
+      if (notifiedRef.current) return;
+      const phone = form.phone || user?.phoneNumber;
+      const email = form.email || user?.email;
+      if (!phone && !email) return;
+      notifiedRef.current = true;
+      const payload = JSON.stringify({
+        name: `${form.firstName} ${form.lastName}`.trim() || user?.displayName || "",
+        phone: phone || "",
+        email: email || "",
+        country: country.name,
+        step,
+        updatedAt: new Date().toISOString(),
+        draftId,
+      });
+      // sendBeacon is reliable even when the page is closing
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon("/api/notify-abandoned", new Blob([payload], { type: "application/json" }));
+      } else {
+        fetch("/api/notify-abandoned", { method: "POST", body: payload, headers: { "Content-Type": "application/json" }, keepalive: true });
+      }
+    };
+    window.addEventListener("beforeunload", notify);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") notify(); });
+    return () => { window.removeEventListener("beforeunload", notify); };
+  }, [form, step, user, country, draftId]);
+
   const govFee = form.entryType === "multiple" && country.govFeeMulti ? country.govFeeMulti : country.govFee;
   const govFeeINR = Math.round(govFee * INR_PER_USD);
   const serviceFee = country.serviceFee || 500;
