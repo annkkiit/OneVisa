@@ -5,7 +5,7 @@ export default function CalculatorBanner() {
     <div style={{
       maxWidth: 1120, margin: "0 auto", padding: "0 32px",
     }}>
-      <Link href="/calculator/vietnam" style={{
+      <Link href="/calculator" style={{
         display: "flex", alignItems: "center", justifyContent: "space-between",
         gap: 16, padding: "18px 24px",
         background: "linear-gradient(135deg, #192839 0%, #305eff 100%)",
