@@ -642,15 +642,26 @@ export default function OneVisaApp({ heroSlot, footerSlot }) {
   };
 
   const regions = ["all", ...new Set(countries.map(c => c.region).filter(Boolean))];
-  const searchLower = search.toLowerCase().trim();
+  const searchTerm = (search || "").toLowerCase().trim();
+  const isSearching = searchTerm.length > 0;
+
   const filtered = countries.filter(c => {
+    // Region filter
     if (filter !== "all" && c.region !== filter) return false;
-    if (searchLower && !c.name?.toLowerCase().includes(searchLower) && !c.region?.toLowerCase().includes(searchLower)) return false;
+    // Search filter
+    if (isSearching) {
+      const name = String(c.name || "").toLowerCase();
+      const region = String(c.region || "").toLowerCase();
+      const id = String(c.id || "").toLowerCase();
+      if (!name.includes(searchTerm) && !region.includes(searchTerm) && !id.includes(searchTerm)) {
+        return false;
+      }
+    }
     return true;
   });
-  // When searching, show all results. Otherwise paginate.
-  const displayed = searchLower ? filtered : filtered.slice(0, visibleCount);
-  const hasMore = !searchLower && filtered.length > visibleCount;
+
+  const displayed = isSearching ? filtered : filtered.slice(0, visibleCount);
+  const hasMore = !isSearching && filtered.length > visibleCount;
 
   if (loading || countriesLoading) return (
     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100vh", flexDirection: "column", gap: 16 }}>
@@ -721,7 +732,7 @@ export default function OneVisaApp({ heroSlot, footerSlot }) {
                     </button>
                   </div>
                 )}
-                {searchLower && (
+                {isSearching && (
                   <div style={{ textAlign: "center", marginTop: 16, fontSize: 13, color: "var(--ink-muted)" }}>
                     {filtered.length} result{filtered.length !== 1 ? "s" : ""} for "{search}"
                   </div>
