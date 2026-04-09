@@ -59,7 +59,11 @@ function FileUploadField({ label, sublabel, accept, onUploaded, userId, fieldNam
       onUploaded(url);
     } catch (err) {
       console.error("Upload failed:", err);
-      alert("Upload failed. Please try again.");
+      if (err.code === "storage/unauthorized" || err.code === "storage/unknown") {
+        alert("Upload failed: Firebase Storage may not be enabled. Please contact support.");
+      } else {
+        alert("Upload failed: " + (err.message || "Please try again."));
+      }
     } finally { setUploading(false); }
   };
 
@@ -488,7 +492,7 @@ const Dashboard = ({ orders, onNewApp, user }) => {
 };
 
 // ─── Main App ──────────────────────────────────────────────────────────────
-export default function VisaBridgeApp() {
+export default function VisaBridgeApp({ heroSlot, footerSlot }) {
   const { user, loading, authLoading, error, orders, countries, countriesLoading, signInWithGoogle, signOut, sendOtp, verifyOtp, saveOrder } = useFirebase();
   const [page, setPage] = useState("home");
   const [selectedCountry, setSelectedCountry] = useState(null);
@@ -515,14 +519,18 @@ export default function VisaBridgeApp() {
       <Nav page={page} setPage={setPage} orders={orders} user={user} onSignOut={signOut} onSignIn={signInWithGoogle} authLoading={authLoading} />
 
       {page === "home" && (
-        <div className="section" id="destinations">
-          <div className="section-title">Choose Your Destination</div>
-          <div className="section-sub">All countries below offer e-Visa to Indian passport holders — backed by our money-back guarantee</div>
-          <div style={{ display: "flex", gap: 6, marginBottom: 24, flexWrap: "wrap" }}>
-            {regions.map(r => <button key={r} onClick={() => setFilter(r)} style={{ fontFamily: "var(--font-body)", fontSize: 13, fontWeight: filter === r ? 600 : 400, padding: "6px 16px", borderRadius: 999, border: filter === r ? "1.5px solid var(--accent-vivid)" : "1.5px solid var(--border)", background: filter === r ? "var(--accent-vivid)" : "transparent", color: filter === r ? "white" : "var(--ink-soft)", cursor: "pointer", transition: "all .2s", textTransform: "capitalize" }}>{r === "all" ? "All Regions" : r}</button>)}
+        <>
+          {heroSlot}
+          <div className="section" id="destinations">
+            <div className="section-title">Choose Your Destination</div>
+            <div className="section-sub">All countries below offer e-Visa to Indian passport holders — backed by our money-back guarantee</div>
+            <div style={{ display: "flex", gap: 6, marginBottom: 24, flexWrap: "wrap" }}>
+              {regions.map(r => <button key={r} onClick={() => setFilter(r)} style={{ fontFamily: "var(--font-body)", fontSize: 13, fontWeight: filter === r ? 600 : 400, padding: "6px 16px", borderRadius: 999, border: filter === r ? "1.5px solid var(--accent-vivid)" : "1.5px solid var(--border)", background: filter === r ? "var(--accent-vivid)" : "transparent", color: filter === r ? "white" : "var(--ink-soft)", cursor: "pointer", transition: "all .2s", textTransform: "capitalize" }}>{r === "all" ? "All Regions" : r}</button>)}
+            </div>
+            <div className="country-grid">{filtered.map(c => <CountryCard key={c.id} c={c} onApply={handleApply} />)}</div>
           </div>
-          <div className="country-grid">{filtered.map(c => <CountryCard key={c.id} c={c} onApply={handleApply} />)}</div>
-        </div>
+          {footerSlot}
+        </>
       )}
 
       {page === "auth-gate" && <AuthGate onSignIn={signInWithGoogle} authLoading={authLoading} error={error} onBack={() => setPage("home")} sendOtp={sendOtp} verifyOtp={verifyOtp} />}
