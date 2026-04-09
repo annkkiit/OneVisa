@@ -582,7 +582,7 @@ export default function OneVisaApp({ heroSlot, footerSlot }) {
   const filtered = filter === "all" ? countries : countries.filter(c => c.region === filter);
 
   if (loading || countriesLoading) return (
-    <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100vh", flexDirection: "column", gap: 16, fontFamily: "var(--font-body)" }}>
+    <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100vh", flexDirection: "column", gap: 16, fontFamily: "var(--font)" }}>
       <div className="spinner dark" style={{ width: 28, height: 28 }} /><span style={{ color: "var(--ink-muted)", fontSize: 14 }}>Loading OneVisa...</span>
     </div>
   );
@@ -598,7 +598,7 @@ export default function OneVisaApp({ heroSlot, footerSlot }) {
             <div className="section-title">Choose Your Destination</div>
             <div className="section-sub">All countries below offer e-Visa to Indian passport holders — backed by our money-back guarantee</div>
             <div style={{ display: "flex", gap: 6, marginBottom: 24, flexWrap: "wrap" }}>
-              {regions.map(r => <button key={r} onClick={() => setFilter(r)} style={{ fontFamily: "var(--font-body)", fontSize: 13, fontWeight: filter === r ? 600 : 400, padding: "6px 16px", borderRadius: 999, border: filter === r ? "1.5px solid var(--accent-vivid)" : "1.5px solid var(--border)", background: filter === r ? "var(--accent-vivid)" : "transparent", color: filter === r ? "white" : "var(--ink-soft)", cursor: "pointer", transition: "all .2s", textTransform: "capitalize" }}>{r === "all" ? "All Regions" : r}</button>)}
+              {regions.map(r => <button key={r} onClick={() => setFilter(r)} style={{ fontFamily: "var(--font)", fontSize: 13, fontWeight: filter === r ? 600 : 400, padding: "6px 16px", borderRadius: 999, border: filter === r ? "1.5px solid var(--accent-vivid)" : "1.5px solid var(--border)", background: filter === r ? "var(--accent-vivid)" : "transparent", color: filter === r ? "white" : "var(--ink-soft)", cursor: "pointer", transition: "all .2s", textTransform: "capitalize" }}>{r === "all" ? "All Regions" : r}</button>)}
             </div>
             <div className="country-grid">{filtered.map(c => <CountryCard key={c.id} c={c} onApply={handleApply} />)}</div>
           </div>

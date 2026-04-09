@@ -3,7 +3,7 @@ import "./globals.css";
 export const metadata = {
   title: "OneVisa — Assured Visa or Full Refund | Indian Passport Holders",
   description:
-    "Apply for e-Visas to 10+ countries with confidence. If your visa gets rejected, we refund you in full. Expert-verified applications for Indian passport holders.",
+    "Apply for e-Visas to 40+ countries with confidence. If your visa gets rejected, we refund you in full. Expert-verified applications for Indian passport holders.",
   keywords: [
     "e-visa India",
     "visa application online",
@@ -17,7 +17,7 @@ export const metadata = {
   openGraph: {
     title: "OneVisa — Assured Visa or Full Refund",
     description:
-      "Apply for e-Visas with zero risk. Rejected? Get 100% money back. 10+ countries, 98% approval rate.",
+      "Apply for e-Visas with zero risk. Rejected? Get 100% money back. 40+ countries, 98% approval rate.",
     type: "website",
   },
 };
@@ -26,8 +26,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
       </head>

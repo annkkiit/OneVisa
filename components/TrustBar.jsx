@@ -5,10 +5,10 @@ export default function TrustBar() {
         ["🛡️", "100% Money-Back Guarantee"],
         ["⚡", "Expert-Verified Applications"],
         ["🔒", "Bank-Grade Encryption"],
-        ["📞", "WhatsApp Support"],
+        ["💬", "WhatsApp Support"],
       ].map(([i, t]) => (
         <div className="trust-item" key={t}>
-          <div className="trust-icon">{i}</div>{t}
+          <span style={{ fontSize: 15 }}>{i}</span>{t}
         </div>
       ))}
     </div>
