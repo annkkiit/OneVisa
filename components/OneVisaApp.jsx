@@ -305,7 +305,7 @@ const ApplicationForm = ({ country, onBack, onSubmit, user }) => {
     dob: "", gender: "", passportNumber: "", passportExpiry: "",
     nationality: "Indian", travelDate: "", returnDate: "", entryPort: "", accommodation: "",
     entryType: "single",
-    passportScanUrl: null, photoUrl: null,
+    passportFrontUrl: null, passportBackUrl: null, profilePhotoUrl: null,
     agreeTerms: false,
   });
   const [paying, setPaying] = useState(false);
@@ -385,7 +385,7 @@ const ApplicationForm = ({ country, onBack, onSubmit, user }) => {
   const canNext = () => {
     if (step === 0) return form.firstName && form.lastName && (form.email || form.phone) && form.dob && form.gender && form.passportNumber && form.passportExpiry;
     if (step === 1) return form.travelDate && form.entryType;
-    if (step === 2) return form.passportScanUrl && form.photoUrl;
+    if (step === 2) return form.passportFrontUrl && form.passportBackUrl && form.profilePhotoUrl;
     if (step === 3) return form.agreeTerms;
     return true;
   };
@@ -423,7 +423,7 @@ const ApplicationForm = ({ country, onBack, onSubmit, user }) => {
             phone: form.phone, dob: form.dob, passportNumber: form.passportNumber,
             travelDate: form.travelDate, returnDate: form.returnDate,
             entryType: form.entryType, entryPort: form.entryPort, accommodation: form.accommodation,
-            passportScanUrl: form.passportScanUrl, photoUrl: form.photoUrl,
+            passportFrontUrl: form.passportFrontUrl, passportBackUrl: form.passportBackUrl, profilePhotoUrl: form.profilePhotoUrl,
           },
           payment: { razorpayPaymentId: response.razorpay_payment_id, govFeeINR, serviceFee },
           totalINR: govFeeINR + serviceFee, status: "submitted", createdAt: new Date().toISOString(),
@@ -481,8 +481,9 @@ const ApplicationForm = ({ country, onBack, onSubmit, user }) => {
       </>}
 
       {step === 2 && <>
-        <FileUploadField label="Passport Bio Page Scan *" sublabel="📄 Tap to upload passport scan" accept="image/jpeg,image/png,application/pdf" userId={user?.uid} fieldName="passport_scan" existingUrl={form.passportScanUrl} onUploaded={(url) => set("passportScanUrl", url)} />
-        <FileUploadField label="Passport-size Photo *" sublabel="📸 Tap to upload photo" accept="image/jpeg,image/png" userId={user?.uid} fieldName="passport_photo" existingUrl={form.photoUrl} onUploaded={(url) => set("photoUrl", url)} />
+        <FileUploadField label="Passport Front Page *" sublabel="📄 Tap to upload passport front (bio page)" accept="image/jpeg,image/png,application/pdf" userId={user?.uid} fieldName="passport_front" existingUrl={form.passportFrontUrl} onUploaded={(url) => set("passportFrontUrl", url)} />
+        <FileUploadField label="Passport Back Page *" sublabel="📄 Tap to upload passport back page" accept="image/jpeg,image/png,application/pdf" userId={user?.uid} fieldName="passport_back" existingUrl={form.passportBackUrl} onUploaded={(url) => set("passportBackUrl", url)} />
+        <FileUploadField label="Profile Photo *" sublabel="📸 Tap to upload your photo (white background, front-facing)" accept="image/jpeg,image/png" userId={user?.uid} fieldName="profile_photo" existingUrl={form.profilePhotoUrl} onUploaded={(url) => set("profilePhotoUrl", url)} />
         {country.requirements?.length > 0 && (
           <div style={{ background: "#fffbeb", border: "1px solid #fde68a", borderRadius: "var(--radius-lg)", padding: "14px 18px", fontSize: 13, color: "#92400e", lineHeight: 1.6 }}>
             <strong>Requirements for {country.name}:</strong>
