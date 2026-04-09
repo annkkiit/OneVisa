@@ -1,0 +1,88 @@
+/* ─── Mobile-first landing page styles ─── */
+.lp{font-family:var(--font-body);color:var(--ink);background:var(--surface);min-height:100vh;-webkit-font-smoothing:antialiased}
+
+/* Hero */
+.lp-hero{background:linear-gradient(170deg,#0f1729,#1e3a5f 50%,#2563eb);color:#fff;padding:48px 20px 40px;text-align:center;position:relative}
+.lp-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 300px 200px at 30% 80%,rgba(37,99,235,.3),transparent);pointer-events:none}
+.lp-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.15);margin-bottom:16px}
+.lp-hero h1{font-family:var(--font-display);font-size:28px;line-height:1.2;margin-bottom:12px}
+.lp-hero p{font-size:14px;line-height:1.6;color:rgba(255,255,255,.75);font-weight:300;max-width:360px;margin:0 auto 20px}
+.lp-hero-stats{display:flex;justify-content:center;gap:24px;margin-top:24px}
+.lp-stat-num{font-family:var(--font-display);font-size:24px;color:#fbbf24}
+.lp-stat-label{font-size:11px;color:rgba(255,255,255,.55);font-weight:300}
+
+/* Trust strip */
+.lp-trust{display:flex;justify-content:center;gap:16px;padding:14px 16px;background:#fff;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.lp-trust-item{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--ink-soft);white-space:nowrap}
+
+/* Price card */
+.lp-price-card{margin:20px 16px;background:#fff;border:1.5px solid var(--border);border-radius:14px;overflow:hidden}
+.lp-price-header{background:var(--accent);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.lp-price-flag{font-size:32px}
+.lp-price-country{font-family:var(--font-display);font-size:20px}
+.lp-price-type{font-size:12px;color:rgba(255,255,255,.7);font-weight:300}
+.lp-price-body{padding:18px}
+.lp-price-row{display:flex;justify-content:space-between;padding:6px 0;font-size:13px;color:var(--ink-soft)}
+.lp-price-row.total{border-top:1.5px solid var(--border);margin-top:6px;padding-top:12px;font-weight:700;font-size:16px;color:var(--ink)}
+.lp-price-row .lp-sub{font-size:11px;color:var(--ink-muted);font-weight:300}
+
+/* Info grid */
+.lp-info{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px;margin-bottom:20px}
+.lp-info-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+.lp-info-label{font-size:11px;color:var(--ink-muted);margin-bottom:4px}
+.lp-info-value{font-size:14px;font-weight:600}
+
+/* Steps */
+.lp-steps{padding:24px 16px}
+.lp-steps h2{font-family:var(--font-display);font-size:20px;text-align:center;margin-bottom:20px}
+.lp-step{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.lp-step-num{width:28px;height:28px;border-radius:50%;background:var(--accent-vivid);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+.lp-step-text h4{font-size:14px;font-weight:600;margin-bottom:2px}
+.lp-step-text p{font-size:12px;color:var(--ink-muted);font-weight:300;line-height:1.4}
+
+/* Reviews */
+.lp-reviews{padding:24px 16px;background:var(--surface-sunken)}
+.lp-reviews h2{font-family:var(--font-display);font-size:20px;text-align:center;margin-bottom:20px}
+.lp-review{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px}
+.lp-review-stars{color:#fbbf24;font-size:14px;margin-bottom:6px}
+.lp-review-text{font-size:13px;color:var(--ink-soft);line-height:1.5;font-weight:300}
+.lp-review-author{font-size:12px;color:var(--ink-muted);margin-top:8px;font-weight:500}
+
+/* Guarantee */
+.lp-guarantee{margin:20px 16px;padding:18px;background:#d1fae5;border:1px solid #6ee7b7;border-radius:12px;text-align:center}
+.lp-guarantee h3{font-size:15px;font-weight:700;color:#065f46;margin-bottom:6px}
+.lp-guarantee p{font-size:12px;color:#065f46;line-height:1.5;font-weight:300}
+
+/* Sticky CTA */
+.lp-sticky{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#fff;border-top:1px solid var(--border);padding:12px 16px;display:flex;gap:10px;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.lp-sticky .lp-cta{flex:1;padding:14px;border-radius:10px;border:none;font-family:var(--font-body);font-size:15px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s}
+.lp-cta-primary{background:var(--accent-vivid);color:#fff}
+.lp-cta-primary:hover{background:#1d4ed8}
+.lp-cta-whatsapp{background:#25D366;color:#fff}
+.lp-cta-whatsapp:hover{background:#1ebe5d}
+
+/* FAQ */
+.lp-faq{padding:24px 16px 100px}
+.lp-faq h2{font-family:var(--font-display);font-size:20px;text-align:center;margin-bottom:20px}
+.lp-faq-item{border:1px solid var(--border);border-radius:10px;margin-bottom:8px;overflow:hidden;background:#fff}
+.lp-faq-q{padding:14px 16px;font-size:14px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.lp-faq-a{padding:0 16px 14px;font-size:13px;color:var(--ink-soft);line-height:1.6;font-weight:300}
+
+/* Country grid for general LP */
+.lp-countries{padding:20px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lp-country-mini{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;text-decoration:none;color:inherit;transition:all .2s}
+.lp-country-mini:hover{border-color:var(--accent-vivid);box-shadow:var(--shadow-sm)}
+.lp-country-mini .flag{font-size:28px;margin-bottom:6px;display:block}
+.lp-country-mini .name{font-family:var(--font-display);font-size:15px;margin-bottom:2px}
+.lp-country-mini .price{font-size:12px;color:var(--ink-muted)}
+
+@media(min-width:480px){
+  .lp-hero h1{font-size:34px}
+  .lp-info{grid-template-columns:repeat(4,1fr)}
+  .lp-countries{grid-template-columns:repeat(3,1fr)}
+}
+@media(min-width:768px){
+  .lp-hero{padding:64px 32px 48px}
+  .lp-hero h1{font-size:42px}
+  .lp-countries{grid-template-columns:repeat(5,1fr)}
+}
