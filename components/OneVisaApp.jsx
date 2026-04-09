@@ -615,8 +615,6 @@ export default function OneVisaApp({ heroSlot, footerSlot }) {
   const [selectedCountry, setSelectedCountry] = useState(null);
   const [lastOrder, setLastOrder] = useState(null);
   const [filter, setFilter] = useState("all");
-  const [search, setSearch] = useState("");
-  const [visibleCount, setVisibleCount] = useState(12);
   const [drafts, setDrafts] = useState([]);
 
   // Load user drafts
@@ -642,26 +640,7 @@ export default function OneVisaApp({ heroSlot, footerSlot }) {
   };
 
   const regions = ["all", ...new Set(countries.map(c => c.region).filter(Boolean))];
-  const searchTerm = (search || "").toLowerCase().trim();
-  const isSearching = searchTerm.length > 0;
-
-  const filtered = countries.filter(c => {
-    // Region filter
-    if (filter !== "all" && c.region !== filter) return false;
-    // Search filter
-    if (isSearching) {
-      const name = String(c.name || "").toLowerCase();
-      const region = String(c.region || "").toLowerCase();
-      const id = String(c.id || "").toLowerCase();
-      if (!name.includes(searchTerm) && !region.includes(searchTerm) && !id.includes(searchTerm)) {
-        return false;
-      }
-    }
-    return true;
-  });
-
-  const displayed = isSearching ? filtered : filtered.slice(0, visibleCount);
-  const hasMore = !isSearching && filtered.length > visibleCount;
+  const filtered = filter === "all" ? countries : countries.filter(c => c.region === filter);
 
   if (loading || countriesLoading) return (
     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100vh", flexDirection: "column", gap: 16 }}>
@@ -679,35 +658,12 @@ export default function OneVisaApp({ heroSlot, footerSlot }) {
           {heroSlot}
           <div className="section" id="destinations">
             <div className="section-title">Choose Your Destination</div>
-            <div className="section-sub">{countries.length}+ countries with e-Visa for Indian passport holders. Backed by our money-back guarantee.</div>
-
-            {/* Search bar */}
-            <div style={{ position: "relative", marginBottom: 16 }}>
-              <input
-                type="text"
-                placeholder="Search by country or region..."
-                value={search}
-                onChange={e => { setSearch(e.target.value); setVisibleCount(12); }}
-                className="field-input"
-                style={{ paddingLeft: 42, fontSize: 15 }}
-                aria-label="Search countries"
-              />
-              <div style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--ink-muted)", pointerEvents: "none" }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              </div>
-              {search && (
-                <button
-                  onClick={() => setSearch("")}
-                  style={{ position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", fontSize: 18, color: "var(--ink-muted)", padding: 6 }}
-                  aria-label="Clear search"
-                >×</button>
-              )}
-            </div>
+            <div className="section-sub">{countries.length} countries with e-Visa for Indian passport holders. Backed by our money-back guarantee.</div>
 
             {/* Region filter pills */}
             <div style={{ display: "flex", gap: 6, marginBottom: 24, flexWrap: "wrap" }}>
               {regions.map(r => (
-                <button key={r} onClick={() => { setFilter(r); setVisibleCount(12); }} style={{
+                <button key={r} onClick={() => setFilter(r)} style={{
                   fontFamily: "var(--font)", fontSize: 13, fontWeight: filter === r ? 600 : 400,
                   padding: "6px 16px", borderRadius: 999, cursor: "pointer",
                   border: filter === r ? "1.5px solid var(--accent-vivid)" : "1.5px solid var(--border)",
@@ -717,28 +673,7 @@ export default function OneVisaApp({ heroSlot, footerSlot }) {
               ))}
             </div>
 
-            {filtered.length === 0 ? (
-              <div style={{ textAlign: "center", padding: "48px 20px", color: "var(--ink-muted)" }}>
-                <div style={{ fontSize: 32, marginBottom: 8 }}>🔍</div>
-                <div style={{ fontSize: 15 }}>No countries found for "{search}"</div>
-              </div>
-            ) : (
-              <>
-                <div className="country-grid">{displayed.map(c => <CountryCard key={c.id} c={c} onClick={() => handleCountryClick(c)} />)}</div>
-                {hasMore && (
-                  <div style={{ textAlign: "center", marginTop: 32 }}>
-                    <button className="btn-secondary" onClick={() => setVisibleCount(visibleCount + 12)}>
-                      Show more destinations ({filtered.length - visibleCount} left)
-                    </button>
-                  </div>
-                )}
-                {isSearching && (
-                  <div style={{ textAlign: "center", marginTop: 16, fontSize: 13, color: "var(--ink-muted)" }}>
-                    {filtered.length} result{filtered.length !== 1 ? "s" : ""} for "{search}"
-                  </div>
-                )}
-              </>
-            )}
+            <div className="country-grid">{filtered.map(c => <CountryCard key={c.id} c={c} onClick={() => handleCountryClick(c)} />)}</div>
           </div>
           {footerSlot}
         </>
