@@ -32,7 +32,7 @@ export async function POST(req) {
           <tr><td style="padding:8px 12px;border:1px solid #e2dfd9;font-weight:600">Last Active</td><td style="padding:8px 12px;border:1px solid #e2dfd9">${updatedAt ? new Date(updatedAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "—"}</td></tr>
         </table>
         ${waLink ? `<a href="${waLink}" style="display:inline-block;padding:12px 24px;background:#25D366;color:white;text-decoration:none;border-radius:8px;font-weight:600;font-size:14px">Message on WhatsApp →</a>` : ""}
-        <p style="color:#94a3b8;font-size:12px;margin-top:24px">Sent from OneVisa Admin · <a href="https://onevisa.vercel.app/admin" style="color:#2563eb">View all abandoned applications →</a></p>
+        <p style="color:#94a3b8;font-size:12px;margin-top:24px">Sent from OneVisa Admin · <a href="https://getonevisa.com/admin" style="color:#2563eb">View all abandoned applications →</a></p>
       </div>
     `;
 

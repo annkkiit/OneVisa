@@ -2,6 +2,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 
 export const metadata = {
+  metadataBase: new URL("https://getonevisa.com"),
   title: "OneVisa | Assured Visa or Full Refund | Indian Passport Holders",
   description:
     "Apply for e-Visas to 40+ countries with confidence. If your visa gets rejected, we refund you in full. Expert-verified applications for Indian passport holders.",
