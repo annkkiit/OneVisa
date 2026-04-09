@@ -1,7 +1,7 @@
 export default function HowItWorks() {
   const steps = [
     { n: 1, t: "Pick Destination", d: "Choose from 40+ countries that offer e-Visa to Indian passport holders" },
-    { n: 2, t: "Fill Your Details", d: "Enter passport and travel info in our guided form — takes 5 minutes" },
+    { n: 2, t: "Fill Your Details", d: "Enter passport and travel info in our guided form. Takes 5 minutes." },
     { n: 3, t: "We Handle the Rest", d: "Our experts verify your application, fix errors, and submit to the government portal" },
     { n: 4, t: "Visa or Refund", d: "Get your approved e-Visa by email. If rejected due to our error, full refund" },
   ];
@@ -11,7 +11,7 @@ export default function HowItWorks() {
       <div style={{ maxWidth: 1120, margin: "0 auto" }}>
         <h2 className="section-title" style={{ textAlign: "center" }}>How It Works</h2>
         <p className="section-sub" style={{ textAlign: "center", marginBottom: 40 }}>
-          Four simple steps — zero risk
+          Four simple steps. Zero risk.
         </p>
         <div className="how-grid">
           {steps.map(s => (

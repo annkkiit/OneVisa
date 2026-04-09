@@ -177,7 +177,7 @@ const CountryDetail = ({ country, onApply, onBack }) => {
       )}
 
       <div style={{ background: "var(--success-soft)", borderRadius: "var(--radius-lg)", padding: "14px 18px", marginBottom: 24, fontSize: 13, color: "#065f46", display: "flex", alignItems: "center", gap: 8 }}>
-        🛡️ <strong>Money-Back Guarantee</strong> — If rejected due to our error, full govt fee refund.
+        🛡️ <strong>Money-Back Guarantee.</strong> If rejected due to our error, full govt fee refund.
       </div>
 
       <button className="btn-primary" onClick={() => onApply(country)} style={{ width: "100%", justifyContent: "center", padding: "14px 24px", fontSize: 16 }}>
@@ -409,7 +409,7 @@ const ApplicationForm = ({ country, onBack, onSubmit, user }) => {
       amount: govFeeINR * 100,
       currency: "INR",
       name: "OneVisa",
-      description: `${country.name} e-Visa — Govt Fee`,
+      description: `${country.name} e-Visa | Govt Fee`,
       prefill: { name: `${form.firstName} ${form.lastName}`, email: form.email, contact: form.phone },
       theme: { color: "#305eff" },
       handler: async (response) => {
@@ -446,7 +446,7 @@ const ApplicationForm = ({ country, onBack, onSubmit, user }) => {
         </div>
       </div>
       <div className="steps-bar">{STEPS.map((_, i) => <div key={i} className={`step-segment ${i < step ? "done" : i === step ? "current" : ""}`} />)}</div>
-      <div className="step-label">Step {step + 1} of {STEPS.length} — {STEPS[step]}</div>
+      <div className="step-label">Step {step + 1} of {STEPS.length} · {STEPS[step]}</div>
 
       {step === 0 && <>
         <div style={{ background: "var(--surface-sunken)", borderRadius: "var(--radius)", padding: "10px 16px", fontSize: 13, color: "var(--accent-vivid)", marginBottom: 20, display: "flex", alignItems: "center", gap: 8 }}>
@@ -504,7 +504,7 @@ const ApplicationForm = ({ country, onBack, onSubmit, user }) => {
           💡 You only pay <strong>₹{serviceFee} OneVisa fee after your visa is approved.</strong>
         </div>
         <div style={{ background: "var(--success-soft)", borderRadius: "var(--radius-lg)", padding: "12px 16px", fontSize: 13, color: "#065f46", marginBottom: 12, lineHeight: 1.5 }}>
-          🛡️ <strong>Money-Back Guarantee</strong> — Rejected due to our error? Full govt fee refund.
+          🛡️ <strong>Money-Back Guarantee.</strong> Rejected due to our error? Full govt fee refund.
         </div>
         <label style={{ display: "flex", gap: 10, fontSize: 13, marginBottom: 16, alignItems: "flex-start", cursor: "pointer" }}>
           <input type="checkbox" checked={form.agreeTerms} onChange={e => set("agreeTerms", e.target.checked)} style={{ marginTop: 3, width: 18, height: 18, flexShrink: 0 }} />
@@ -573,7 +573,7 @@ const Dashboard = ({ orders, drafts, onNewApp, onResumeDraft, user }) => {
         <div className="empty-state">
           <div className="empty-state-icon">🗺️</div>
           <h3>No applications yet</h3>
-          <p>Apply with confidence — backed by our money-back guarantee.</p>
+          <p>Apply with confidence. Backed by our money-back guarantee.</p>
           <button className="btn-primary" onClick={onNewApp}>Start Your First Application</button>
         </div>
       ) : orders.length > 0 && (
@@ -652,7 +652,7 @@ export default function OneVisaApp({ heroSlot, footerSlot }) {
           {heroSlot}
           <div className="section" id="destinations">
             <div className="section-title">Choose Your Destination</div>
-            <div className="section-sub">40+ countries with e-Visa for Indian passport holders — backed by our money-back guarantee</div>
+            <div className="section-sub">40+ countries with e-Visa for Indian passport holders. Backed by our money-back guarantee.</div>
             <div style={{ display: "flex", gap: 6, marginBottom: 24, flexWrap: "wrap" }}>
               {regions.map(r => (
                 <button key={r} onClick={() => setFilter(r)} style={{

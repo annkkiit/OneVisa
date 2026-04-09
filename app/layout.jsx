@@ -1,7 +1,7 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "OneVisa — Assured Visa or Full Refund | Indian Passport Holders",
+  title: "OneVisa | Assured Visa or Full Refund | Indian Passport Holders",
   description:
     "Apply for e-Visas to 40+ countries with confidence. If your visa gets rejected, we refund you in full. Expert-verified applications for Indian passport holders.",
   keywords: [
@@ -15,7 +15,7 @@ export const metadata = {
     "visa agent India",
   ],
   openGraph: {
-    title: "OneVisa — Assured Visa or Full Refund",
+    title: "OneVisa | Assured Visa or Full Refund",
     description:
       "Apply for e-Visas with zero risk. Rejected? Get 100% money back. 40+ countries, 98% approval rate.",
     type: "website",

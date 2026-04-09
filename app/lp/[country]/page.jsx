@@ -42,10 +42,10 @@ export async function generateMetadata({ params }) {
   const govINR = Math.round(c.govFee * INR_PER_USD);
   const total = govINR + SERVICE_FEE;
   return {
-    title: `${c.name} ${c.visaType} for Indians — ₹${total} | Assured or Money Back`,
+    title: `${c.name} ${c.visaType} for Indians |₹${total} | Assured or Money Back`,
     description: `Apply for ${c.name} ${c.visaType} online. ${c.processingDays} days processing. ₹${SERVICE_FEE} service fee + govt fee. 98% approval rate. Full refund if rejected.`,
     openGraph: {
-      title: `${c.name} Visa for Indians — Assured or Money Back`,
+      title: `${c.name} Visa for Indians |Assured or Money Back`,
       description: `Get your ${c.name} ${c.visaType} in ${c.processingDays} days. Starting ₹${total}. Money-back guarantee.`,
     },
   };
@@ -64,7 +64,7 @@ export default async function CountryLandingPage({ params }) {
       {/* Hero */}
       <section className="lp-hero">
         <div className="lp-badge">{c.flag} {c.visaType} for Indian Passport Holders</div>
-        <h1>{c.name} Visa — Approved or Your Money Back</h1>
+        <h1>{c.name} Visa |Approved or Your Money Back</h1>
         <p>Apply online in 5 minutes. Our experts verify & submit. Get your {c.visaType} in {c.processingDays} business days.</p>
         <div className="lp-hero-stats">
           <div><div className="lp-stat-num">{c.processingDays}</div><div className="lp-stat-label">Days</div></div>
@@ -154,7 +154,7 @@ export default async function CountryLandingPage({ params }) {
         {[
           { text: `Got my ${c.name} visa in just ${c.processingDays} days! The process was incredibly smooth. Highly recommend OneVisa.`, author: "Verified Traveller", stars: 5 },
           { text: "₹500 is nothing compared to the peace of mind. They caught errors in my application that would have got it rejected.", author: "Verified Traveller", stars: 5 },
-          { text: "Was scared about applying through government portals. OneVisa made it so simple — just uploaded my passport and done!", author: "Verified Traveller", stars: 5 },
+          { text: "Was scared about applying through government portals. OneVisa made it so simple |just uploaded my passport and done!", author: "Verified Traveller", stars: 5 },
         ].map((r, i) => (
           <div className="lp-review" key={i}>
             <div className="lp-review-stars">{"★".repeat(r.stars)}</div>

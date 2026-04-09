@@ -19,7 +19,7 @@ export default function CalculatorBanner() {
               Will your visa get approved?
             </div>
             <div style={{ fontSize: 13, color: "rgba(255,255,255,.65)", marginTop: 2 }}>
-              Free calculator — check before you apply
+              Free calculator. Check before you apply.
             </div>
           </div>
         </div>

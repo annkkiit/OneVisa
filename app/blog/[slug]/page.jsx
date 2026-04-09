@@ -81,7 +81,7 @@ export default function BlogPost({ params }) {
 
         <div style={{ marginTop: 48, padding: "24px", background: "var(--surface-sunken)", borderRadius: "var(--radius-lg)", textAlign: "center" }}>
           <p style={{ fontSize: 15, fontWeight: 500, marginBottom: 12 }}>Ready to apply for your {post.country || ""} visa?</p>
-          <Link href="/" className="btn-primary" style={{ textDecoration: "none" }}>Apply Now — Money-Back Guarantee →</Link>
+          <Link href="/" className="btn-primary" style={{ textDecoration: "none" }}>Apply Now →</Link>
         </div>
       </article>
 

@@ -2,10 +2,10 @@ import Link from "next/link";
 import "./lp.css";
 
 export const metadata = {
-  title: "Get Your Visa in 3 Days — Assured or Money Back | OneVisa",
+  title: "Get Your Visa in 3 Days |Assured or Money Back | OneVisa",
   description: "Apply for e-Visas to 10+ countries from India. Expert-verified applications, 98% approval rate. Rejected? Full refund. Starting ₹500.",
   openGraph: {
-    title: "Get Your Visa in 3 Days — Assured or Money Back",
+    title: "Get Your Visa in 3 Days |Assured or Money Back",
     description: "e-Visa for Indian passport holders. 10+ countries. ₹500 service fee. 100% refund if rejected.",
   },
 };
@@ -29,7 +29,7 @@ export default function LandingPage() {
       {/* Hero */}
       <section className="lp-hero">
         <div className="lp-badge">{"\u{1F1EE}\u{1F1F3}"} For Indian Passport Holders</div>
-        <h1>Get Your Visa Approved — Or Full Money Back</h1>
+        <h1>Get Your Visa Approved |Or Full Money Back</h1>
         <p>Expert-verified e-Visa applications for 10+ countries. We handle everything. You just pack your bags.</p>
         <div className="lp-hero-stats">
           <div><div className="lp-stat-num">10+</div><div className="lp-stat-label">Countries</div></div>
@@ -49,7 +49,7 @@ export default function LandingPage() {
       {/* Countries grid */}
       <div style={{ padding: "20px 16px 4px" }}>
         <h2 style={{ fontFamily: "var(--font-display)", fontSize: 20, textAlign: "center", marginBottom: 4 }}>Choose Your Destination</h2>
-        <p style={{ fontSize: 12, color: "var(--ink-muted)", textAlign: "center", marginBottom: 16, fontWeight: 300 }}>Tap a country to apply — takes 5 minutes</p>
+        <p style={{ fontSize: 12, color: "var(--ink-muted)", textAlign: "center", marginBottom: 16, fontWeight: 300 }}>Tap a country to apply |takes 5 minutes</p>
       </div>
       <div className="lp-countries">
         {COUNTRIES.map(c => (
@@ -106,7 +106,7 @@ export default function LandingPage() {
           { q: "How much does it cost?", a: "Government visa fees vary by country and are paid upfront. Our service fee of ₹500 is charged only after your visa is approved. No visa, no charge." },
           { q: "When do I pay?", a: "You pay the government fee at the time of application via Razorpay. Our ₹500 service fee is charged only after your visa is approved." },
           { q: "What if my visa is rejected?", a: "If your visa is rejected due to our error, we refund the full service fee. Government fees are non-refundable as they are paid directly to the issuing authority." },
-          { q: "How long does it take?", a: "Processing varies by country — from 1 day (Thailand, Cambodia) to 7 days (Georgia). We recommend applying at least 2 weeks before travel." },
+          { q: "How long does it take?", a: "Processing varies by country |from 1 day (Thailand, Cambodia) to 7 days (Georgia). We recommend applying at least 2 weeks before travel." },
           { q: "Is my data safe?", a: "Yes. All data is encrypted with bank-grade 256-bit SSL. Documents are stored securely on Google Cloud and deleted 30 days after visa issuance." },
         ].map((f, i) => (
           <details className="lp-faq-item" key={i}>

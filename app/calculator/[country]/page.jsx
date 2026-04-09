@@ -116,14 +116,12 @@ export default function CalculatorPage({ params }) {
     setAnswers(newAnswers);
     setResults(newResults);
 
-    // Show feedback briefly then advance
-    setTimeout(() => {
-      if (currentQ < config.questions.length - 1) {
-        setCurrentQ(currentQ + 1);
-      } else {
-        setDone(true);
-      }
-    }, 1200);
+    // Advance immediately — no in-between feedback
+    if (currentQ < config.questions.length - 1) {
+      setCurrentQ(currentQ + 1);
+    } else {
+      setDone(true);
+    }
   };
 
   const saveLead = async (source) => {
@@ -213,9 +211,7 @@ export default function CalculatorPage({ params }) {
               question={questions[currentQ]}
               questionNum={currentQ + 1}
               totalQuestions={questions.length}
-              result={results[currentQ]}
               onAnswer={handleAnswer}
-              vars={vars}
             />
           </div>
         )}
@@ -292,7 +288,7 @@ export default function CalculatorPage({ params }) {
 
             {overall.score < 60 && !leadSaved && (
               <LeadCaptureForm
-                title="Don't apply yet — you'll likely be rejected"
+                title="Don't apply yet. You'll likely be rejected."
                 subtitle="Let us review your situation for free. We'll tell you exactly what to fix."
                 leadForm={leadForm}
                 setLeadForm={setLeadForm}
@@ -325,12 +321,27 @@ export default function CalculatorPage({ params }) {
               </div>
             </div>
 
-            {/* WhatsApp CTA */}
-            <div style={{ textAlign: "center", marginTop: 24 }}>
-              <a href={`https://wa.me/918448555475?text=Hi%2C%20I%20just%20used%20the%20${encodeURIComponent(country.name)}%20visa%20calculator%20and%20scored%20${overall.score}%25.%20Can%20you%20help%20me%20with%20my%20application%3F`}
+            {/* Expert nudge */}
+            <div style={{
+              marginTop: 24, padding: "18px 20px", borderRadius: "var(--radius-xl)",
+              background: "#f0fdf4", border: "1px solid #bbf7d0",
+              display: "flex", alignItems: "center", gap: 14,
+            }}>
+              <div style={{ fontSize: 32, flexShrink: 0 }}>👨‍💼</div>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontSize: 14, fontWeight: 600, color: "#065f46", marginBottom: 2 }}>Need help? Talk to a visa expert</div>
+                <div style={{ fontSize: 13, color: "#047857", lineHeight: 1.4 }}>Our team has processed 1000+ applications. Get free guidance on your {country.name} visa.</div>
+              </div>
+              <a href={`https://wa.me/918448555475?text=Hi%2C%20I%20used%20the%20${encodeURIComponent(country.name)}%20visa%20calculator%20and%20scored%20${overall.score}%25.%20Can%20you%20help%3F`}
                 target="_blank" rel="noopener noreferrer"
-                style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "12px 24px", borderRadius: "var(--radius)", background: "#25D366", color: "#fff", textDecoration: "none", fontWeight: 600, fontSize: 14 }}>
-                💬 Chat with us on WhatsApp
+                style={{
+                  display: "flex", alignItems: "center", gap: 6, flexShrink: 0,
+                  padding: "10px 18px", borderRadius: "var(--radius)",
+                  background: "#25D366", color: "#fff", textDecoration: "none",
+                  fontWeight: 600, fontSize: 13, whiteSpace: "nowrap",
+                }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+                Chat Now
               </a>
             </div>
           </div>
@@ -343,27 +354,9 @@ export default function CalculatorPage({ params }) {
 }
 
 // ─── Question Card ─────────────────────────────────────────────────────────
-function QuestionCard({ question, questionNum, totalQuestions, result, onAnswer, vars }) {
+function QuestionCard({ question, questionNum, totalQuestions, onAnswer }) {
   const [dateVal, setDateVal] = useState("");
   const q = question;
-
-  // If result exists, show feedback
-  if (result) {
-    return (
-      <div style={{ textAlign: "center", padding: "40px 0", animation: "fadeUp 300ms ease-out" }}>
-        <div style={{
-          width: 56, height: 56, borderRadius: "50%", margin: "0 auto 16px",
-          background: `${scoreColor(result.score)}14`, color: scoreColor(result.score),
-          display: "flex", alignItems: "center", justifyContent: "center",
-          fontSize: 14, fontWeight: 700,
-        }}>
-          {result.score >= 80 ? "✓" : result.score >= 50 ? "!" : "✕"}
-        </div>
-        <div style={{ fontSize: 16, fontWeight: 700, color: scoreColor(result.score), marginBottom: 6 }}>{result.label}</div>
-        <div style={{ fontSize: 14, color: "var(--ink-muted)", lineHeight: 1.6, maxWidth: 420, margin: "0 auto" }}>{result.detail}</div>
-      </div>
-    );
-  }
 
   return (
     <div style={{ padding: "24px 0" }}>
