@@ -18,13 +18,14 @@ export const revalidate = 3600;
 // Fallback list of known countries — ensures sitemap always has content
 // even if Firestore is unreachable during build
 const FALLBACK_COUNTRIES = [
-  "vietnam", "thailand", "qatar", "cambodia", "kenya", "srilanka", "sri-lanka",
+  "vietnam", "thailand", "qatar", "cambodia", "kenya", "sri-lanka",
   "malaysia", "georgia", "bahrain", "ethiopia", "indonesia", "myanmar", "laos",
   "singapore", "japan", "south-korea", "hong-kong", "uzbekistan", "kyrgyzstan",
   "tajikistan", "kazakhstan", "turkey", "oman", "iran", "armenia", "azerbaijan",
   "jordan", "egypt", "morocco", "tanzania", "uganda", "madagascar", "djibouti",
   "benin", "zambia", "zimbabwe", "mozambique", "south-africa", "nigeria",
   "colombia", "australia", "new-zealand", "moldova", "uae", "maldives", "nepal",
+  "saudi-arabia", "mauritius", "bhutan", "philippines", "russia", "seychelles", "fiji",
 ];
 
 const FALLBACK_BLOGS = [
