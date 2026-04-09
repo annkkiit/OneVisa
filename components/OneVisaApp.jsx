@@ -218,7 +218,6 @@ const AuthGate = ({ authLoading, error, onBack, sendOtp, verifyOtp }) => {
   const [mode, setMode] = useState("phone"); // phone | otp
   const [phone, setPhone] = useState("+91 ");
   const [otp, setOtp] = useState("");
-  const [showTestHint, setShowTestHint] = useState(false);
 
   const handleSendOtp = async () => {
     const cleaned = phone.replace(/\s/g, "");
@@ -288,36 +287,6 @@ const AuthGate = ({ authLoading, error, onBack, sendOtp, verifyOtp }) => {
       <div id="recaptcha-container" />
       {error && <div className="auth-error">{error}</div>}
       <div className="auth-gate-divider" style={{ marginTop: 20 }}>Your data is encrypted and secure</div>
-
-      {/* Reviewer / testing hint */}
-      <div style={{ marginTop: 20, textAlign: "center" }}>
-        <button
-          onClick={() => setShowTestHint(!showTestHint)}
-          style={{ background: "none", border: "none", fontSize: 12, color: "var(--ink-muted)", cursor: "pointer", textDecoration: "underline" }}
-        >
-          Reviewing OneVisa? Click here
-        </button>
-        {showTestHint && (
-          <div style={{
-            marginTop: 12, padding: "14px 16px",
-            background: "var(--surface-sunken)", border: "1px solid var(--border)",
-            borderRadius: "var(--radius-lg)", textAlign: "left",
-            fontSize: 12, color: "var(--ink-soft)", lineHeight: 1.6,
-          }}>
-            <strong style={{ color: "var(--ink)" }}>Test Account Access</strong>
-            <div style={{ marginTop: 8 }}>
-              Use the test phone number below to access the application flow without receiving a real OTP:
-            </div>
-            <div style={{ marginTop: 10, padding: "10px 12px", background: "#fff", borderRadius: 6, fontFamily: "monospace", fontSize: 13 }}>
-              <div>Phone: <strong>+91 99999 99999</strong></div>
-              <div>OTP: <strong>123456</strong></div>
-            </div>
-            <div style={{ marginTop: 10, fontSize: 11, color: "var(--ink-muted)" }}>
-              Payments use Razorpay test mode. Use card <strong>4111 1111 1111 1111</strong>, any future expiry, any CVV.
-            </div>
-          </div>
-        )}
-      </div>
     </div>
   );
 };
@@ -646,6 +615,8 @@ export default function OneVisaApp({ heroSlot, footerSlot }) {
   const [selectedCountry, setSelectedCountry] = useState(null);
   const [lastOrder, setLastOrder] = useState(null);
   const [filter, setFilter] = useState("all");
+  const [search, setSearch] = useState("");
+  const [visibleCount, setVisibleCount] = useState(12);
   const [drafts, setDrafts] = useState([]);
 
   // Load user drafts
@@ -670,8 +641,16 @@ export default function OneVisaApp({ heroSlot, footerSlot }) {
     if (c) { setSelectedCountry(c); setPage("apply"); window.scrollTo(0, 0); }
   };
 
-  const regions = ["all", ...new Set(countries.map(c => c.region))];
-  const filtered = filter === "all" ? countries : countries.filter(c => c.region === filter);
+  const regions = ["all", ...new Set(countries.map(c => c.region).filter(Boolean))];
+  const searchLower = search.toLowerCase().trim();
+  const filtered = countries.filter(c => {
+    if (filter !== "all" && c.region !== filter) return false;
+    if (searchLower && !c.name?.toLowerCase().includes(searchLower) && !c.region?.toLowerCase().includes(searchLower)) return false;
+    return true;
+  });
+  // When searching, show all results. Otherwise paginate.
+  const displayed = searchLower ? filtered : filtered.slice(0, visibleCount);
+  const hasMore = !searchLower && filtered.length > visibleCount;
 
   if (loading || countriesLoading) return (
     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100vh", flexDirection: "column", gap: 16 }}>
@@ -689,10 +668,35 @@ export default function OneVisaApp({ heroSlot, footerSlot }) {
           {heroSlot}
           <div className="section" id="destinations">
             <div className="section-title">Choose Your Destination</div>
-            <div className="section-sub">40+ countries with e-Visa for Indian passport holders. Backed by our money-back guarantee.</div>
+            <div className="section-sub">{countries.length}+ countries with e-Visa for Indian passport holders. Backed by our money-back guarantee.</div>
+
+            {/* Search bar */}
+            <div style={{ position: "relative", marginBottom: 16 }}>
+              <input
+                type="text"
+                placeholder="Search by country or region..."
+                value={search}
+                onChange={e => { setSearch(e.target.value); setVisibleCount(12); }}
+                className="field-input"
+                style={{ paddingLeft: 42, fontSize: 15 }}
+                aria-label="Search countries"
+              />
+              <div style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--ink-muted)", pointerEvents: "none" }}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </div>
+              {search && (
+                <button
+                  onClick={() => setSearch("")}
+                  style={{ position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", fontSize: 18, color: "var(--ink-muted)", padding: 6 }}
+                  aria-label="Clear search"
+                >×</button>
+              )}
+            </div>
+
+            {/* Region filter pills */}
             <div style={{ display: "flex", gap: 6, marginBottom: 24, flexWrap: "wrap" }}>
               {regions.map(r => (
-                <button key={r} onClick={() => setFilter(r)} style={{
+                <button key={r} onClick={() => { setFilter(r); setVisibleCount(12); }} style={{
                   fontFamily: "var(--font)", fontSize: 13, fontWeight: filter === r ? 600 : 400,
                   padding: "6px 16px", borderRadius: 999, cursor: "pointer",
                   border: filter === r ? "1.5px solid var(--accent-vivid)" : "1.5px solid var(--border)",
@@ -701,7 +705,29 @@ export default function OneVisaApp({ heroSlot, footerSlot }) {
                 }}>{r === "all" ? "All Regions" : r}</button>
               ))}
             </div>
-            <div className="country-grid">{filtered.map(c => <CountryCard key={c.id} c={c} onClick={() => handleCountryClick(c)} />)}</div>
+
+            {filtered.length === 0 ? (
+              <div style={{ textAlign: "center", padding: "48px 20px", color: "var(--ink-muted)" }}>
+                <div style={{ fontSize: 32, marginBottom: 8 }}>🔍</div>
+                <div style={{ fontSize: 15 }}>No countries found for "{search}"</div>
+              </div>
+            ) : (
+              <>
+                <div className="country-grid">{displayed.map(c => <CountryCard key={c.id} c={c} onClick={() => handleCountryClick(c)} />)}</div>
+                {hasMore && (
+                  <div style={{ textAlign: "center", marginTop: 32 }}>
+                    <button className="btn-secondary" onClick={() => setVisibleCount(visibleCount + 12)}>
+                      Show more destinations ({filtered.length - visibleCount} left)
+                    </button>
+                  </div>
+                )}
+                {searchLower && (
+                  <div style={{ textAlign: "center", marginTop: 16, fontSize: 13, color: "var(--ink-muted)" }}>
+                    {filtered.length} result{filtered.length !== 1 ? "s" : ""} for "{search}"
+                  </div>
+                )}
+              </>
+            )}
           </div>
           {footerSlot}
         </>
