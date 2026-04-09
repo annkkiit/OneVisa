@@ -218,6 +218,7 @@ const AuthGate = ({ authLoading, error, onBack, sendOtp, verifyOtp }) => {
   const [mode, setMode] = useState("phone"); // phone | otp
   const [phone, setPhone] = useState("+91 ");
   const [otp, setOtp] = useState("");
+  const [showTestHint, setShowTestHint] = useState(false);
 
   const handleSendOtp = async () => {
     const cleaned = phone.replace(/\s/g, "");
@@ -287,6 +288,36 @@ const AuthGate = ({ authLoading, error, onBack, sendOtp, verifyOtp }) => {
       <div id="recaptcha-container" />
       {error && <div className="auth-error">{error}</div>}
       <div className="auth-gate-divider" style={{ marginTop: 20 }}>Your data is encrypted and secure</div>
+
+      {/* Reviewer / testing hint */}
+      <div style={{ marginTop: 20, textAlign: "center" }}>
+        <button
+          onClick={() => setShowTestHint(!showTestHint)}
+          style={{ background: "none", border: "none", fontSize: 12, color: "var(--ink-muted)", cursor: "pointer", textDecoration: "underline" }}
+        >
+          Reviewing OneVisa? Click here
+        </button>
+        {showTestHint && (
+          <div style={{
+            marginTop: 12, padding: "14px 16px",
+            background: "var(--surface-sunken)", border: "1px solid var(--border)",
+            borderRadius: "var(--radius-lg)", textAlign: "left",
+            fontSize: 12, color: "var(--ink-soft)", lineHeight: 1.6,
+          }}>
+            <strong style={{ color: "var(--ink)" }}>Test Account Access</strong>
+            <div style={{ marginTop: 8 }}>
+              Use the test phone number below to access the application flow without receiving a real OTP:
+            </div>
+            <div style={{ marginTop: 10, padding: "10px 12px", background: "#fff", borderRadius: 6, fontFamily: "monospace", fontSize: 13 }}>
+              <div>Phone: <strong>+91 99999 99999</strong></div>
+              <div>OTP: <strong>123456</strong></div>
+            </div>
+            <div style={{ marginTop: 10, fontSize: 11, color: "var(--ink-muted)" }}>
+              Payments use Razorpay test mode. Use card <strong>4111 1111 1111 1111</strong>, any future expiry, any CVV.
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 };
@@ -506,9 +537,15 @@ const ApplicationForm = ({ country, onBack, onSubmit, user }) => {
         <div style={{ background: "var(--success-soft)", borderRadius: "var(--radius-lg)", padding: "12px 16px", fontSize: 13, color: "#065f46", marginBottom: 12, lineHeight: 1.5 }}>
           🛡️ <strong>Money-Back Guarantee.</strong> Rejected due to our error? Full govt fee refund.
         </div>
-        <label style={{ display: "flex", gap: 10, fontSize: 13, marginBottom: 16, alignItems: "flex-start", cursor: "pointer" }}>
+        <label style={{ display: "flex", gap: 10, fontSize: 13, marginBottom: 12, alignItems: "flex-start", cursor: "pointer" }}>
           <input type="checkbox" checked={form.agreeTerms} onChange={e => set("agreeTerms", e.target.checked)} style={{ marginTop: 3, width: 18, height: 18, flexShrink: 0 }} />
-          <span style={{ color: "var(--ink-soft)", lineHeight: 1.5 }}>I confirm all details are accurate. Govt fee is charged now. OneVisa fee of ₹{serviceFee} is charged only after visa approval.</span>
+          <span style={{ color: "var(--ink-soft)", lineHeight: 1.5 }}>
+            I confirm all details are accurate. Govt fee is charged now. OneVisa fee of ₹{serviceFee} is charged only after visa approval. I agree to the{" "}
+            <a href="/terms" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent-vivid)" }}>Terms</a>,{" "}
+            <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent-vivid)" }}>Privacy Policy</a>,{" "}
+            <a href="/refund-policy" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent-vivid)" }}>Refund Policy</a>, and{" "}
+            <a href="/cancellation-policy" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent-vivid)" }}>Cancellation Policy</a>.
+          </span>
         </label>
       </>}
 

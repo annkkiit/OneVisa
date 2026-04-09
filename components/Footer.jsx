@@ -56,9 +56,32 @@ export default function Footer() {
             <div style={{ fontSize: 12, fontWeight: 700, color: "var(--ink)", textTransform: "uppercase", letterSpacing: ".5px", marginBottom: 12 }}>Legal</div>
             <ul style={{ listStyle: "none", padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
               <li><Link href="/privacy-policy" style={{ fontSize: 13, color: "var(--ink-muted)", textDecoration: "none" }}>Privacy Policy</Link></li>
-              <li><Link href="/refund-policy" style={{ fontSize: 13, color: "var(--ink-muted)", textDecoration: "none" }}>Refund Policy</Link></li>
               <li><Link href="/terms" style={{ fontSize: 13, color: "var(--ink-muted)", textDecoration: "none" }}>Terms of Service</Link></li>
+              <li><Link href="/refund-policy" style={{ fontSize: 13, color: "var(--ink-muted)", textDecoration: "none" }}>Refund Policy</Link></li>
+              <li><Link href="/cancellation-policy" style={{ fontSize: 13, color: "var(--ink-muted)", textDecoration: "none" }}>Cancellation</Link></li>
+              <li><Link href="/shipping-policy" style={{ fontSize: 13, color: "var(--ink-muted)", textDecoration: "none" }}>Service Delivery</Link></li>
             </ul>
+          </div>
+        </div>
+
+        {/* Trust badges */}
+        <div style={{
+          borderTop: "1px solid var(--border)",
+          paddingTop: 20, paddingBottom: 16,
+          display: "flex", alignItems: "center", justifyContent: "center",
+          gap: 24, flexWrap: "wrap",
+        }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "var(--ink-muted)", fontWeight: 500 }}>
+            🔒 256-bit SSL Encrypted
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "var(--ink-muted)", fontWeight: 500 }}>
+            💳 Secured by Razorpay
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "var(--ink-muted)", fontWeight: 500 }}>
+            🛡️ Money-Back Guarantee
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "var(--ink-muted)", fontWeight: 500 }}>
+            ⚡ Hosted on Vercel & Firebase
           </div>
         </div>
 

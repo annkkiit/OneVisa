@@ -32,7 +32,10 @@
       "WebFetch(domain:doc-0o-48-sheets.googleusercontent.com)",
       "Bash(printf \"rzp_test_SbG6pNzvUL6Diy\")",
       "WebFetch(domain:razorpay.com)",
-      "Bash(git merge:*)"
+      "Bash(git merge:*)",
+      "Bash(npm i:*)",
+      "WebSearch",
+      "Bash(printf \"1:418685214857:web:04092fa35752154919e658\")"
     ]
   }
 }
