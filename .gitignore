@@ -17,3 +17,6 @@ firebase-adminsdk*.json
 
 .vercel
 .DS_Store
+
+# Claude Code local settings — may contain command history with secrets
+.claude/
