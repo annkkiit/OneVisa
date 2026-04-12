@@ -245,13 +245,14 @@ const CountryCard = ({ c, onClick }) => {
 
 // ─── Auth Gate (Phone Only) ────────────────────────────────────────────────
 const AuthGate = ({ authLoading, error, onBack, sendOtp, verifyOtp }) => {
+  const { current: src } = useSourceCountry();
   const [mode, setMode] = useState("phone"); // phone | otp
-  const [phone, setPhone] = useState("+91 ");
+  const [phone, setPhone] = useState((src?.phonePrefix || "+91") + " ");
   const [otp, setOtp] = useState("");
 
   const handleSendOtp = async () => {
     const cleaned = phone.replace(/\s/g, "");
-    if (cleaned.length < 12) return;
+    if (cleaned.length < 10) return;
     const ok = await sendOtp(cleaned, "recaptcha-container");
     if (ok) setMode("otp");
   };
@@ -282,7 +283,7 @@ const AuthGate = ({ authLoading, error, onBack, sendOtp, verifyOtp }) => {
               style={{ fontSize: 18, padding: "14px 16px", letterSpacing: "0.5px" }}
             />
           </div>
-          <button className="btn-primary" onClick={handleSendOtp} disabled={authLoading || phone.replace(/\s/g, "").length < 12} style={{ width: "100%", justifyContent: "center", padding: "14px" }}>
+          <button className="btn-primary" onClick={handleSendOtp} disabled={authLoading || phone.replace(/\s/g, "").length < 10} style={{ width: "100%", justifyContent: "center", padding: "14px" }}>
             {authLoading ? "Sending OTP..." : "Send OTP →"}
           </button>
         </>
