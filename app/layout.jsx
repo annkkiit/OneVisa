@@ -1,11 +1,12 @@
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
+import { SourceCountryProvider } from "../lib/SourceCountryContext";
 
 export const metadata = {
   metadataBase: new URL("https://getonevisa.com"),
-  title: "OneVisa | Assured Visa or Full Refund | Indian Passport Holders",
+  title: "OneVisa | Assured Visa or Full Refund",
   description:
-    "Apply for e-Visas to 40+ countries with confidence. If your visa gets rejected, we refund you in full. Expert-verified applications for Indian passport holders.",
+    "Apply for e-Visas to 40+ countries with confidence. If your visa gets rejected, we refund you in full. Expert-verified applications.",
   keywords: [
     "e-visa India",
     "visa application online",
@@ -36,7 +37,9 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        {children}
+        <SourceCountryProvider>
+          {children}
+        </SourceCountryProvider>
         <Analytics />
       </body>
     </html>

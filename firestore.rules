@@ -15,6 +15,12 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // SourceCountries — public read, admin-only write
+    match /SourceCountries/{code} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
     // Admins — only admins can read/write their own admin doc
     match /admins/{adminId} {
       allow read: if isAdmin();

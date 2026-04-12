@@ -45,7 +45,9 @@ export async function POST(req) {
 
     return NextResponse.json({ ok: true });
   } catch (err) {
+    // Log full error server-side only. Never echo err.message to the client —
+    // it can leak stack traces, env hints, or credential fragments.
     console.error("Notify abandoned error:", err);
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    return NextResponse.json({ error: "Internal error" }, { status: 500 });
   }
 }

@@ -5,8 +5,8 @@ import { ref as storageRef, uploadBytes, getDownloadURL } from "firebase/storage
 import { doc, setDoc, getDoc, deleteDoc, collection, query, where, onSnapshot } from "firebase/firestore";
 import { storage, db } from "../lib/firebase";
 import { useFirebase } from "../lib/useFirebase";
-
-const INR_PER_USD = 85;
+import { useSourceCountry } from "../lib/SourceCountryContext";
+import PassportSelector from "./PassportSelector";
 
 const STATUS_MAP = {
   draft: { label: "Draft", color: "#94a3b8", bg: "#f1f5f9" },
@@ -110,6 +110,7 @@ const Nav = ({ page, setPage, orders, user, onSignOut, onSignIn, authLoading }) 
   <nav className="nav">
     <div className="nav-logo" onClick={() => setPage("home")}>One<span>Visa</span></div>
     <div className="nav-links">
+      <PassportSelector compact />
       {page !== "home" && <button className="nav-btn" onClick={() => setPage("home")}>Destinations</button>}
       {user && (
         <button className={`nav-btn ${page === "dashboard" ? "active" : ""}`} onClick={() => setPage("dashboard")}>
@@ -129,8 +130,28 @@ const Nav = ({ page, setPage, orders, user, onSignOut, onSignIn, authLoading }) 
 
 // ─── Country Detail Page ───────────────────────────────────────────────────
 const CountryDetail = ({ country, onApply, onBack }) => {
-  const govFeeINR = Math.round(country.govFee * INR_PER_USD);
-  const serviceFee = country.serviceFee || 500;
+  const { current: src, getVisaRules, formatPrice } = useSourceCountry();
+  const rules = getVisaRules(country);
+  const govFeeLocal = Math.round((rules.govFee || 0) * (src?.usdToLocal || 85));
+  const serviceFee = src?.serviceFee || 500;
+  const sym = src?.currencySymbol || "\u20B9";
+
+  if (rules.eligible === false) {
+    return (
+      <div className="fade-in" style={{ maxWidth: 680, margin: "0 auto", padding: "32px 20px", textAlign: "center" }}>
+        <button className="form-back" onClick={onBack}>← Back to destinations</button>
+        <div style={{ fontSize: 48, marginBottom: 16 }}>{country.flag}</div>
+        <h1 style={{ fontSize: 24, fontWeight: 700 }}>{country.name} e-Visa</h1>
+        <p style={{ fontSize: 15, color: "var(--danger)", marginTop: 12, lineHeight: 1.6 }}>
+          eVisa is not available for {src?.demonym || ""} passport holders through our platform. {rules.notes || "Embassy visa required."}
+        </p>
+        <a href="https://wa.me/918448555475?text=Hi%2C%20I%20need%20help%20with%20a%20visa%20not%20available%20on%20your%20platform" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ marginTop: 24, textDecoration: "none" }}>
+          Contact us for help →
+        </a>
+      </div>
+    );
+  }
+
   return (
     <div className="fade-in" style={{ maxWidth: 680, margin: "0 auto", padding: "32px 20px" }}>
       <button className="form-back" onClick={onBack}>← Back to destinations</button>
@@ -139,13 +160,13 @@ const CountryDetail = ({ country, onApply, onBack }) => {
         <div style={{ fontSize: 48 }}>{country.flag}</div>
         <div>
           <h1 style={{ fontSize: 26, fontWeight: 700, letterSpacing: "-0.3px" }}>{country.name} e-Visa</h1>
-          <p style={{ fontSize: 14, color: "var(--ink-muted)" }}>{country.visaType || "e-Visa"} · {country.entryType}</p>
+          <p style={{ fontSize: 14, color: "var(--ink-muted)" }}>{rules.visaType || country.visaType || "e-Visa"} · {country.entryType}</p>
         </div>
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 24 }}>
         {[
-          ["Processing", `${country.processingDays} days`],
+          ["Processing", `${rules.processingDays || country.processingDays} days`],
           ["Max Stay", country.maxStay],
           ["Entry Type", country.entryType],
           ["Valid For", country.validFor],
@@ -160,18 +181,18 @@ const CountryDetail = ({ country, onApply, onBack }) => {
       <div style={{ background: "var(--surface-raised)", border: "1px solid var(--border)", borderRadius: "var(--radius-xl)", padding: 20, marginBottom: 24 }}>
         <div style={{ fontWeight: 600, fontSize: 15, marginBottom: 12 }}>Pricing</div>
         <div style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", fontSize: 14, color: "var(--ink-soft)" }}>
-          <span>Government Fee (pay now)</span><strong>₹{govFeeINR.toLocaleString("en-IN")}</strong>
+          <span>Government Fee (pay now)</span><strong>{sym}{govFeeLocal.toLocaleString()}</strong>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", fontSize: 14, color: "var(--ink-muted)" }}>
-          <span>OneVisa Fee (after approval)</span><span>₹{serviceFee}</span>
+          <span>OneVisa Fee (after approval)</span><span>{sym}{serviceFee.toLocaleString()}</span>
         </div>
       </div>
 
-      {country.requirements?.length > 0 && (
+      {(rules.requirements || country.requirements)?.length > 0 && (
         <div style={{ background: "#fffbeb", border: "1px solid #fde68a", borderRadius: "var(--radius-lg)", padding: "16px 18px", marginBottom: 24 }}>
-          <div style={{ fontWeight: 600, fontSize: 14, color: "#92400e", marginBottom: 8 }}>Requirements</div>
+          <div style={{ fontWeight: 600, fontSize: 14, color: "#92400e", marginBottom: 8 }}>Requirements for {src?.demonym || ""} Passport</div>
           <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, color: "#92400e", lineHeight: 1.8 }}>
-            {country.requirements.map((r, i) => <li key={i}>{r}</li>)}
+            {(rules.requirements || country.requirements).map((r, i) => <li key={i}>{r}</li>)}
           </ul>
         </div>
       )}
@@ -189,12 +210,17 @@ const CountryDetail = ({ country, onApply, onBack }) => {
 
 // ─── Country Card ──────────────────────────────────────────────────────────
 const CountryCard = ({ c, onClick }) => {
-  const govFeeINR = Math.round(c.govFee * INR_PER_USD);
-  const serviceFee = c.serviceFee || 500;
-  const total = govFeeINR + serviceFee;
+  const { current: src, getVisaRules } = useSourceCountry();
+  const rules = getVisaRules(c);
+  const govFeeLocal = Math.round((rules.govFee || 0) * (src?.usdToLocal || 85));
+  const serviceFee = src?.serviceFee || 500;
+  const sym = src?.currencySymbol || "\u20B9";
+  const total = govFeeLocal + serviceFee;
+  const notEligible = rules.eligible === false;
   return (
-    <div className="country-card" onClick={onClick}>
-      {c.tag && <div className="country-card-tag">{c.tag}</div>}
+    <div className="country-card" onClick={onClick} style={notEligible ? { opacity: 0.5 } : {}}>
+      {c.tag && !notEligible && <div className="country-card-tag">{c.tag}</div>}
+      {notEligible && <div className="country-card-tag" style={{ background: "#fee2e2", color: "#ef4444" }}>Not Available</div>}
       <div className="country-card-header">
         <div className="country-flag">{c.flag}</div>
         <div><div className="country-name">{c.name}</div><div className="country-region">{c.region}</div></div>
@@ -206,8 +232,12 @@ const CountryCard = ({ c, onClick }) => {
         <div className="country-meta-item">Valid For<div className="country-meta-value">{c.validFor}</div></div>
       </div>
       <div className="country-card-footer">
-        <div className="country-price">from <strong>₹{total.toLocaleString("en-IN")}</strong><br /><span style={{ fontSize: 11 }}>govt fee now · ₹{serviceFee} after approval</span></div>
-        <button className="apply-btn" onClick={(e) => { e.stopPropagation(); onClick(); }}>View Details</button>
+        {notEligible ? (
+          <div className="country-price" style={{ color: "var(--danger)", fontSize: 12 }}>Embassy visa required</div>
+        ) : (
+          <div className="country-price">from <strong>{sym}{total.toLocaleString()}</strong><br /><span style={{ fontSize: 11 }}>govt fee now · {sym}{serviceFee} after approval</span></div>
+        )}
+        <button className="apply-btn" onClick={(e) => { e.stopPropagation(); onClick(); }}>{notEligible ? "Details" : "View Details"}</button>
       </div>
     </div>
   );
@@ -378,9 +408,13 @@ const ApplicationForm = ({ country, onBack, onSubmit, user }) => {
     return () => { window.removeEventListener("beforeunload", notify); document.removeEventListener("visibilitychange", onHide); };
   }, [form, step, user, country, draftId]);
 
-  const govFee = form.entryType === "multiple" && country.govFeeMulti ? country.govFeeMulti : country.govFee;
-  const govFeeINR = Math.round(govFee * INR_PER_USD);
-  const serviceFee = country.serviceFee || 500;
+  const { current: src, getVisaRules } = useSourceCountry();
+  const rules = getVisaRules(country);
+  const govFee = form.entryType === "multiple" && (rules.govFeeMulti || country.govFeeMulti) ? (rules.govFeeMulti || country.govFeeMulti) : (rules.govFee || country.govFee);
+  const govFeeLocal = Math.round(govFee * (src?.usdToLocal || 85));
+  const serviceFee = src?.serviceFee || 500;
+  const sym = src?.currencySymbol || "\u20B9";
+  const payCurrency = src?.currency || "INR";
 
   const canNext = () => {
     if (step === 0) return form.firstName && form.lastName && (form.email || form.phone) && form.dob && form.gender && form.passportNumber && form.passportExpiry;
@@ -406,8 +440,8 @@ const ApplicationForm = ({ country, onBack, onSubmit, user }) => {
     const orderId = "OV-" + Date.now().toString(36).toUpperCase();
     const options = {
       key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
-      amount: govFeeINR * 100,
-      currency: "INR",
+      amount: govFeeLocal * 100, // Razorpay/Stripe expects smallest unit (paise, cents, etc.)
+      currency: payCurrency,
       name: "OneVisa",
       description: `${country.name} e-Visa | Govt Fee`,
       prefill: { name: `${form.firstName} ${form.lastName}`, email: form.email, contact: form.phone },
@@ -425,8 +459,8 @@ const ApplicationForm = ({ country, onBack, onSubmit, user }) => {
             entryType: form.entryType, entryPort: form.entryPort, accommodation: form.accommodation,
             passportFrontUrl: form.passportFrontUrl, passportBackUrl: form.passportBackUrl, profilePhotoUrl: form.profilePhotoUrl,
           },
-          payment: { razorpayPaymentId: response.razorpay_payment_id, govFeeINR, serviceFee },
-          totalINR: govFeeINR + serviceFee, status: "submitted", createdAt: new Date().toISOString(),
+          payment: { razorpayPaymentId: response.razorpay_payment_id, govFeeLocal, serviceFee },
+          totalINR: govFeeLocal + serviceFee, status: "submitted", createdAt: new Date().toISOString(),
         });
         setPaying(false);
       },
@@ -496,12 +530,12 @@ const ApplicationForm = ({ country, onBack, onSubmit, user }) => {
         <div className="payment-summary">
           <div style={{ fontWeight: 600, fontSize: 15, marginBottom: 14 }}>Order Summary</div>
           <div className="payment-row"><span>{country.flag} {country.name} e-Visa ({form.entryType === "multiple" ? "Multiple" : "Single"} Entry)</span></div>
-          <div className="payment-row"><span>Government Fee (pay now)</span><span><strong>₹{govFeeINR.toLocaleString("en-IN")}</strong></span></div>
-          <div className="payment-row" style={{ color: "var(--ink-muted)" }}><span>OneVisa Fee (after approval)</span><span>₹{serviceFee}</span></div>
-          <div className="payment-row total"><span>Pay Now</span><span>₹{govFeeINR.toLocaleString("en-IN")}</span></div>
+          <div className="payment-row"><span>Government Fee (pay now)</span><span><strong>{sym}{govFeeLocal.toLocaleString()}</strong></span></div>
+          <div className="payment-row" style={{ color: "var(--ink-muted)" }}><span>OneVisa Fee (after approval)</span><span>{sym}{serviceFee.toLocaleString()}</span></div>
+          <div className="payment-row total"><span>Pay Now</span><span>{sym}{govFeeLocal.toLocaleString()}</span></div>
         </div>
         <div style={{ background: "#eff6ff", borderRadius: "var(--radius-lg)", padding: "12px 16px", fontSize: 13, color: "#1e40af", marginBottom: 12, lineHeight: 1.5 }}>
-          💡 You only pay <strong>₹{serviceFee} OneVisa fee after your visa is approved.</strong>
+          💡 You only pay <strong>{sym}{serviceFee.toLocaleString()} OneVisa fee after your visa is approved.</strong>
         </div>
         <div style={{ background: "var(--success-soft)", borderRadius: "var(--radius-lg)", padding: "12px 16px", fontSize: 13, color: "#065f46", marginBottom: 12, lineHeight: 1.5 }}>
           🛡️ <strong>Money-Back Guarantee.</strong> Rejected due to our error? Full govt fee refund.
@@ -509,7 +543,7 @@ const ApplicationForm = ({ country, onBack, onSubmit, user }) => {
         <label style={{ display: "flex", gap: 10, fontSize: 13, marginBottom: 12, alignItems: "flex-start", cursor: "pointer" }}>
           <input type="checkbox" checked={form.agreeTerms} onChange={e => set("agreeTerms", e.target.checked)} style={{ marginTop: 3, width: 18, height: 18, flexShrink: 0 }} />
           <span style={{ color: "var(--ink-soft)", lineHeight: 1.5 }}>
-            I confirm all details are accurate. Govt fee is charged now. OneVisa fee of ₹{serviceFee} is charged only after visa approval. I agree to the{" "}
+            I confirm all details are accurate. Govt fee is charged now. OneVisa fee of {sym}{serviceFee.toLocaleString()} is charged only after visa approval. I agree to the{" "}
             <a href="/terms" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent-vivid)" }}>Terms</a>,{" "}
             <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent-vivid)" }}>Privacy Policy</a>,{" "}
             <a href="/refund-policy" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent-vivid)" }}>Refund Policy</a>, and{" "}
@@ -525,7 +559,7 @@ const ApplicationForm = ({ country, onBack, onSubmit, user }) => {
         ) : (
           <button className="btn-primary" onClick={handlePayment} disabled={!form.agreeTerms || paying}
             style={{ background: form.agreeTerms && !paying ? "var(--success)" : undefined, padding: "14px 28px" }}>
-            {paying ? "Processing..." : `Pay ₹${govFeeINR.toLocaleString("en-IN")} & Submit`}
+            {paying ? "Processing..." : `Pay ${sym}${govFeeLocal.toLocaleString()} & Submit`}
           </button>
         )}
       </div>
