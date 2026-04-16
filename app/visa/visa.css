@@ -1,0 +1,158 @@
+/* ─── Visa Detail Page ────────────────────────────────────────────────────── */
+.visa-page { font-family: var(--font); color: var(--ink); background: var(--surface); min-height: 100vh; }
+
+.visa-hero {
+  background: linear-gradient(168deg, #0c1927, #192839 40%, #305eff);
+  color: #fff; padding: 48px 24px 40px; position: relative; overflow: hidden;
+}
+.visa-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 400px 200px at 20% 80%, rgba(48,94,255,.2), transparent);
+  pointer-events: none;
+}
+.visa-hero-inner { max-width: 800px; margin: 0 auto; position: relative; }
+.visa-hero-flag { font-size: 56px; margin-bottom: 12px; }
+.visa-hero h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.15; margin-bottom: 8px; }
+.visa-hero-sub { font-size: 15px; color: rgba(255,255,255,.65); margin-bottom: 24px; }
+.visa-hero-stats { display: flex; gap: 24px; flex-wrap: wrap; }
+.visa-hero-stat {
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius-lg); padding: 14px 20px; min-width: 120px;
+}
+.visa-hero-stat-val { font-size: 20px; font-weight: 800; color: #fbbf24; }
+.visa-hero-stat-label { font-size: 11px; color: rgba(255,255,255,.5); margin-top: 2px; }
+
+.visa-body { max-width: 800px; margin: 0 auto; padding: 32px 24px 64px; }
+
+/* Quick info bar */
+.visa-quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 32px; margin-top: -32px; position: relative; z-index: 2; }
+.visa-quick-item {
+  background: var(--surface-raised); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 16px; text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+.visa-quick-icon { font-size: 22px; margin-bottom: 6px; }
+.visa-quick-val { font-size: 15px; font-weight: 700; }
+.visa-quick-label { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+
+/* Section headings */
+.visa-section { margin-bottom: 32px; }
+.visa-section-title {
+  font-size: 20px; font-weight: 700; letter-spacing: -0.3px;
+  margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+}
+.visa-section-title span { font-size: 22px; }
+
+/* Steps */
+.visa-steps { display: flex; flex-direction: column; gap: 0; position: relative; }
+.visa-step {
+  display: flex; gap: 16px; padding: 18px 0; position: relative;
+}
+.visa-step::before {
+  content: ''; position: absolute; left: 17px; top: 42px; bottom: -18px;
+  width: 2px; background: var(--border);
+}
+.visa-step:last-child::before { display: none; }
+.visa-step-num {
+  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+  background: var(--accent-vivid); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px; position: relative; z-index: 1;
+}
+.visa-step-content h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.visa-step-content p { font-size: 13px; color: var(--ink-muted); line-height: 1.5; }
+
+/* Requirements checklist */
+.visa-checklist { list-style: none; padding: 0; }
+.visa-checklist li {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+  font-size: 14px; color: var(--ink-soft); line-height: 1.5;
+}
+.visa-checklist li:last-child { border-bottom: none; }
+.visa-check { color: var(--success); font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+/* Pricing card */
+.visa-pricing {
+  background: var(--surface-raised); border: 1px solid var(--border);
+  border-radius: var(--radius-xl); overflow: hidden; margin-bottom: 32px;
+}
+.visa-pricing-header {
+  background: var(--accent); color: #fff; padding: 18px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.visa-pricing-title { font-size: 16px; font-weight: 700; }
+.visa-pricing-badge {
+  font-size: 11px; font-weight: 700; padding: 4px 12px;
+  border-radius: 999px; background: rgba(255,255,255,.15);
+}
+.visa-pricing-body { padding: 20px 24px; }
+.visa-pricing-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0; font-size: 14px; color: var(--ink-soft);
+}
+.visa-pricing-row strong { color: var(--ink); }
+.visa-pricing-row.total {
+  border-top: 2px solid var(--border); margin-top: 8px;
+  padding-top: 14px; font-weight: 700; font-size: 16px; color: var(--ink);
+}
+.visa-pricing-note {
+  margin-top: 12px; padding: 12px 16px; border-radius: var(--radius);
+  background: #eff6ff; font-size: 13px; color: #1e40af; line-height: 1.5;
+}
+
+/* FAQ */
+.visa-faq { list-style: none; padding: 0; }
+.visa-faq-item {
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
+  margin-bottom: 8px; overflow: hidden; background: var(--surface-raised);
+}
+.visa-faq-q {
+  padding: 16px 20px; font-size: 14px; font-weight: 600; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  list-style: none;
+}
+.visa-faq-q::-webkit-details-marker { display: none; }
+.visa-faq-a { padding: 0 20px 16px; font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+
+/* Trust strip */
+.visa-trust {
+  display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 32px;
+}
+.visa-trust-item {
+  flex: 1; min-width: 140px; padding: 16px;
+  background: var(--surface-raised); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); text-align: center;
+}
+.visa-trust-icon { font-size: 24px; margin-bottom: 6px; }
+.visa-trust-text { font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+
+/* Sticky CTA */
+.visa-sticky-cta {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+  background: var(--surface-raised); border-top: 1px solid var(--border);
+  padding: 12px 24px; display: flex; align-items: center; justify-content: center; gap: 12px;
+  box-shadow: 0 -4px 16px rgba(0,0,0,.06);
+}
+.visa-sticky-price { font-size: 14px; color: var(--ink-muted); }
+.visa-sticky-price strong { font-size: 20px; color: var(--ink); font-weight: 800; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .visa-hero h1 { font-size: 24px; }
+  .visa-hero { padding: 32px 16px 28px; }
+  .visa-quick { grid-template-columns: 1fr 1fr; }
+  .visa-hero-stats { gap: 10px; }
+  .visa-hero-stat { padding: 10px 14px; min-width: 0; }
+  .visa-hero-stat-val { font-size: 16px; }
+  .visa-body { padding: 24px 16px 100px; }
+  .visa-trust { flex-direction: column; }
+  .visa-sticky-cta { padding: 10px 16px; }
+}
+@media (max-width: 480px) {
+  .visa-hero h1 { font-size: 20px; }
+  .visa-hero-flag { font-size: 40px; }
+  .visa-quick { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .visa-quick-item { padding: 12px; }
+  .visa-quick-val { font-size: 13px; }
+}

@@ -97,7 +97,13 @@ export default async function sitemap() {
     priority: 0.8,
   }));
 
-  // All countries now have calculator config (check falsy skips fallback entries)
+  const visaPages = countries.map(c => ({
+    url: `${SITE_URL}/visa/${c.id}`,
+    lastModified: c.updatedAt ? new Date(c.updatedAt) : now,
+    changeFrequency: "weekly",
+    priority: 0.9,
+  }));
+
   const calculatorPages = countries
     .filter(c => !c.calculatorConfig || c.calculatorConfig?.enabled !== false)
     .map(c => ({
@@ -114,5 +120,5 @@ export default async function sitemap() {
     priority: 0.7,
   }));
 
-  return [...staticPages, ...countryLpPages, ...calculatorPages, ...blogPages];
+  return [...staticPages, ...visaPages, ...countryLpPages, ...calculatorPages, ...blogPages];
 }
